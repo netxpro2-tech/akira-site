@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>AKIRA — Software Architect &amp; Systems Developer</title>
-  <meta name="description" content="AKIRA — برمجة وتطوير بوتات تليجرام، مواقع الويب، تطبيقات الأندرويد، وربط وبرمجة الـ APIs بلغة Python و HTML. تواصل عبر تليجرام @Eng_garbia" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKIRA — برمجة بوتات تليجرام، مواقع ويب، أندرويد و APIs</title>
+  <meta name="description" content="AKIRA — متوفر برمجة وتطوير بوتات تليجرام، مواقع ويب، تطبيقات أندرويد، وربط وبرمجة APIs بلغة Python ومكاتبها و HTML. متوفر جميع طرق الدفع. تواصل @Eng_garbia" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -18,8 +18,8 @@
     :root {
       --bg: #030408;
       --bg-2: #070912;
-      --surface: rgba(12, 15, 26, 0.62);
-      --surface-strong: rgba(14, 18, 32, 0.88);
+      --surface: rgba(12, 15, 26, 0.72);
+      --surface-strong: rgba(14, 18, 32, 0.94);
       --border: rgba(255, 255, 255, 0.08);
       --border-hi: rgba(255, 255, 255, 0.16);
       --accent: #6366f1;
@@ -29,10 +29,11 @@
       --rgb-2: 56, 189, 248;
       --gold: #eab308;
       --emerald: #10b981;
+      --danger: #f43f5e;
       --text: #f8fafc;
       --text-2: #94a3b8;
       --text-3: #64748b;
-      --radius-xl: 28px;
+      --radius-xl: 26px;
       --radius-lg: 20px;
       --radius-md: 14px;
       --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
@@ -40,7 +41,6 @@
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
-    /* Curated Luxury Palettes */
     body[data-theme="obsidian-gold"] {
       --accent: #d4af37;
       --accent-2: #fde68a;
@@ -57,15 +57,13 @@
       --rgb-2: 45, 212, 191;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
       background-color: var(--bg);
+      overflow-x: hidden;
+      width: 100%;
     }
 
     body {
@@ -74,402 +72,262 @@
       color: var(--text);
       line-height: 1.7;
       overflow-x: hidden;
+      width: 100%;
+      position: relative;
       -webkit-font-smoothing: antialiased;
-      selection-background-color: rgba(var(--rgb-1), 0.35);
+      -webkit-tap-highlight-color: transparent;
     }
 
-    ::selection {
-      background: rgba(var(--rgb-1), 0.38);
-      color: #fff;
-    }
-
+    ::selection { background: rgba(var(--rgb-1), 0.38); color: #fff; }
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, var(--accent), var(--accent-2));
-      border-radius: 99px;
-    }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 99px; }
 
-    /* Top Scroll Progress Beam */
+    /* Scroll Progress Beam */
     .scroll-progress {
       position: fixed;
-      top: 0;
-      right: 0;
-      height: 2.5px;
-      width: 0%;
+      top: 0; right: 0;
+      height: 2.5px; width: 0%;
       z-index: 2000;
       background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
       box-shadow: 0 0 14px rgba(var(--rgb-2), 0.85);
       transition: width 0.08s linear;
     }
 
-    /* Fast Luxury Preloader */
+    /* Fast Preloader */
     .preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 3000;
+      position: fixed; inset: 0; z-index: 3000;
       background: #020306;
-      display: grid;
-      place-items: center;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      display: grid; place-items: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    .preloader.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .pre-box {
-      text-align: center;
-      direction: ltr;
-    }
+    .preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .pre-box { text-align: center; direction: ltr; }
     .pre-logo {
       font-family: var(--font-display);
-      font-size: 2.4rem;
-      font-weight: 800;
-      letter-spacing: 8px;
+      font-size: 2.2rem; font-weight: 800; letter-spacing: 7px;
       background: linear-gradient(110deg, #fff, var(--accent-2), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
       margin-bottom: 14px;
     }
-    .pre-bar {
-      width: 180px;
-      height: 2px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 99px;
-      margin-inline: auto;
-      overflow: hidden;
-    }
-    .pre-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      animation: preLoad 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes preLoad {
-      to { width: 100%; }
-    }
+    .pre-bar { width: 165px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 99px; margin-inline: auto; overflow: hidden; }
+    .pre-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); animation: preLoad 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes preLoad { to { width: 100%; } }
 
-    /* Atmospheric Multi-Layer Background */
-    #code-stage {
+    /* Broadcast Banner */
+    .broadcast-bar {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -4;
-      pointer-events: none;
+      top: 0; left: 0; right: 0;
+      z-index: 1500;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, rgba(var(--rgb-1), 0.92), rgba(var(--rgb-2), 0.92));
+      color: #030408;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
-
-    .aurora-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .aurora-orb {
-      position: absolute;
+    .broadcast-bar.active { display: flex; }
+    .broadcast-bar.type-alert { background: linear-gradient(90deg, #f43f5e, #fb923c); color: #fff; }
+    .broadcast-bar.type-success { background: linear-gradient(90deg, #10b981, #2dd4bf); color: #030408; }
+    .broadcast-close {
+      background: rgba(0, 0, 0, 0.22);
+      border: none;
+      color: inherit;
+      width: 24px; height: 24px;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.32;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-      transition: background 0.6s ease;
+      cursor: pointer;
+      display: grid; place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
     }
-    .aurora-orb.one {
-      width: 520px;
-      height: 520px;
-      top: -160px;
-      right: -120px;
-      background: radial-gradient(circle, rgba(var(--rgb-1), 0.75), transparent 70%);
+    body.has-broadcast .header-wrap { top: 52px; }
+    body.has-broadcast .hero { padding-top: 174px; }
+
+    /* Maintenance Overlay */
+    .maint-overlay {
+      position: fixed; inset: 0; z-index: 2400;
+      background: rgba(3, 4, 8, 0.97);
+      backdrop-filter: blur(24px);
+      display: none;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
     }
-    .aurora-orb.two {
-      width: 480px;
-      height: 480px;
-      bottom: -140px;
-      left: -120px;
-      background: radial-gradient(circle, rgba(var(--rgb-2), 0.55), transparent 70%);
-      animation-delay: -6s;
-    }
-    .aurora-orb.three {
-      width: 340px;
-      height: 340px;
-      top: 42%;
-      left: 48%;
-      background: radial-gradient(circle, rgba(var(--rgb-1), 0.35), transparent 70%);
-      animation-delay: -11s;
+    .maint-overlay.active { display: grid; }
+    .maint-card {
+      max-width: 480px; width: 100%;
+      padding: 36px 28px;
+      border-radius: 26px;
+      background: rgba(14, 18, 32, 0.9);
+      border: 1px solid rgba(var(--rgb-2), 0.35);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
     }
 
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(45px, -35px) scale(1.12); }
-    }
+    /* Dynamic Code & Aurora Background */
+    #code-stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -4; pointer-events: none; }
+    .aurora-layer { position: fixed; inset: 0; z-index: -3; pointer-events: none; overflow: hidden; }
+    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3; animation: floatOrb 18s ease-in-out infinite alternate; }
+    .aurora-orb.one { width: 460px; height: 460px; top: -150px; right: -120px; background: radial-gradient(circle, rgba(var(--rgb-1), 0.75), transparent 70%); }
+    .aurora-orb.two { width: 420px; height: 420px; bottom: -140px; left: -120px; background: radial-gradient(circle, rgba(var(--rgb-2), 0.55), transparent 70%); animation-delay: -6s; }
+    .aurora-orb.three { width: 300px; height: 300px; top: 44%; left: 45%; background: radial-gradient(circle, rgba(var(--rgb-1), 0.32), transparent 70%); animation-delay: -11s; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, -30px) scale(1.1); } }
 
-    /* Fine Architectural Grid & Noise */
     .grid-mesh {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+        linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
     }
 
     .cursor-aura {
-      position: fixed;
-      width: 440px;
-      height: 440px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: -1;
+      position: fixed; width: 420px; height: 420px; border-radius: 50%;
+      pointer-events: none; z-index: -1;
       background: radial-gradient(circle, rgba(var(--rgb-2), 0.085), transparent 65%);
-      transform: translate(-50%, -50%);
-      transition: opacity 0.4s ease;
-      opacity: 0;
+      transform: translate(-50%, -50%); transition: opacity 0.4s ease; opacity: 0;
     }
 
-    .container {
-      width: min(1180px, 91%);
-      margin-inline: auto;
-    }
-
+    .container { width: 100%; max-width: 1180px; padding-inline: 20px; margin-inline: auto; }
     a { text-decoration: none; color: inherit; }
 
+    .hero-inner > *, .bento > *, .srv-grid > *, .builder-grid > *, .guide-steps > *, .py-grid > * { min-width: 0; }
+
     /* ================= NAVBAR ================= */
-    .header-wrap {
-      position: fixed;
-      top: 18px;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      transition: top 0.3s ease;
-    }
-    .header-wrap.scrolled { top: 10px; }
+    .header-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 1000; transition: top 0.3s ease; }
+    .header-wrap.scrolled { top: 8px; }
+    body.has-broadcast .header-wrap.scrolled { top: 48px; }
 
     .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: rgba(8, 10, 18, 0.65);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 15px; border-radius: 999px;
+      background: rgba(8, 10, 18, 0.74);
       backdrop-filter: blur(22px) saturate(150%);
       -webkit-backdrop-filter: blur(22px) saturate(150%);
       border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: all 0.3s ease;
     }
+    .header-wrap.scrolled .nav-bar { background: rgba(6, 8, 15, 0.92); border-color: rgba(var(--rgb-1), 0.28); }
 
-    .header-wrap.scrolled .nav-bar {
-      background: rgba(6, 8, 15, 0.86);
-      border-color: rgba(var(--rgb-1), 0.28);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      direction: ltr;
-      padding-inline: 4px;
-    }
-
+    .brand { display: inline-flex; align-items: center; gap: 9px; direction: ltr; flex-shrink: 0; }
     .brand-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       background: linear-gradient(135deg, rgba(var(--rgb-1), 0.28), rgba(var(--rgb-2), 0.2));
       border: 1px solid rgba(var(--rgb-2), 0.45);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 20px rgba(var(--rgb-1), 0.35);
+      display: grid; place-items: center;
+      box-shadow: 0 0 18px rgba(var(--rgb-1), 0.35);
+    }
+    .brand-emblem svg { width: 17px; height: 17px; color: #fff; }
+    .brand-name {
+      font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; letter-spacing: 2.5px;
+      background: linear-gradient(90deg, #ffffff 30%, var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .nav-menu { display: flex; align-items: center; gap: 3px; list-style: none; }
+    .nav-menu a {
+      font-size: 0.88rem; font-weight: 500; color: var(--text-2);
+      padding: 7px 12px; border-radius: 999px; transition: color 0.25s ease, background 0.25s ease;
+    }
+    .nav-menu a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+    .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .icon-circle-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
       position: relative;
     }
-
-    .brand-emblem svg {
-      width: 18px;
-      height: 18px;
-      color: #fff;
-    }
-
-    .brand-name {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.18rem;
-      letter-spacing: 3px;
-      background: linear-gradient(90deg, #ffffff 30%, var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      list-style: none;
-    }
-
-    .nav-menu a {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-2);
-      padding: 7px 14px;
-      border-radius: 999px;
-      transition: color 0.25s ease, background 0.25s ease;
-    }
-
-    .nav-menu a:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .icon-circle-btn:hover { border-color: var(--accent-2); color: #fff; background: rgba(var(--rgb-1), 0.16); }
+    .icon-circle-btn.notif-on { color: var(--emerald); border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); }
+    .notif-dot {
+      position: absolute; top: 7px; right: 8px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
     }
 
     .palette-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
     }
-
-    .p-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 1.5px solid transparent;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .p-dot:hover { transform: scale(1.22); }
-    .p-dot.active { border-color: #fff; transform: scale(1.18); }
+    .p-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid transparent; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .p-dot:hover { transform: scale(1.2); }
+    .p-dot.active { border-color: #fff; transform: scale(1.16); }
     .p-dot[data-t="midnight"] { background: linear-gradient(135deg, #6366f1, #38bdf8); }
     .p-dot[data-t="obsidian-gold"] { background: linear-gradient(135deg, #d4af37, #fde68a); }
     .p-dot[data-t="cyber-emerald"] { background: linear-gradient(135deg, #10b981, #2dd4bf); }
 
     .burger {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #fff;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      display: none; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      color: #fff; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* ================= LUXURY BUTTONS ================= */
+    /* ================= BUTTONS ================= */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-family: var(--font-ar);
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
-      overflow: hidden;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 24px; min-height: 46px; border-radius: 999px;
+      font-family: var(--font-ar); font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; border: 1px solid transparent;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative; overflow: hidden; text-align: center;
     }
-
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #030408;
-      font-weight: 700;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 12px 30px rgba(var(--rgb-1), 0.35);
+      color: #030408; font-weight: 700;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 12px 28px rgba(var(--rgb-1), 0.35);
     }
-
     .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.45) 50%, transparent 75%);
-      transform: translateX(120%);
-      transition: transform 0.65s ease;
+      transform: translateX(120%); transition: transform 0.65s ease;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.3) inset, 0 18px 42px rgba(var(--rgb-1), 0.5);
-    }
-
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,0.3) inset, 0 16px 38px rgba(var(--rgb-1), 0.5); }
     .btn-primary:hover::after { transform: translateX(-120%); }
 
     .btn-glass {
-      background: rgba(255, 255, 255, 0.045);
-      border-color: var(--border-hi);
-      color: #fff;
-      backdrop-filter: blur(12px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      background: rgba(255, 255, 255, 0.045); border-color: var(--border-hi); color: #fff;
+      backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
+    .btn-glass:hover { background: rgba(var(--rgb-1), 0.14); border-color: rgba(var(--rgb-2), 0.55); transform: translateY(-2px); }
 
-    .btn-glass:hover {
-      background: rgba(var(--rgb-1), 0.14);
-      border-color: rgba(var(--rgb-2), 0.55);
-      transform: translateY(-2px);
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fda4af;
     }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.28); color: #fff; }
 
-    .btn-sm {
-      padding: 8px 17px;
-      font-size: 0.84rem;
-    }
+    .btn-sm { padding: 8px 15px; min-height: 36px; font-size: 0.82rem; }
 
-    /* ================= HERO SECTION ================= */
-    .hero {
-      padding: 152px 0 88px;
-      position: relative;
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 50px;
-      align-items: center;
-    }
+    /* ================= HERO ================= */
+    .hero { padding: 136px 0 76px; position: relative; }
+    .hero-inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
 
     .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-hi);
-      backdrop-filter: blur(10px);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-hi);
+      backdrop-filter: blur(10px); font-size: 0.8rem; font-weight: 500; color: #cbd5e1;
+      margin-bottom: 18px; max-width: 100%;
     }
-
     .status-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulseRing 2s infinite;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: pulseRing 2s infinite;
     }
-
+    .status-pulse.busy { background: #f59e0b; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
       70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
@@ -477,1091 +335,466 @@
     }
 
     .hero-wordmark {
-      font-family: var(--font-display);
-      font-size: clamp(3.4rem, 7.6vw, 5.8rem);
-      font-weight: 800;
-      letter-spacing: 6px;
-      line-height: 0.98;
-      direction: ltr;
-      display: inline-block;
+      font-family: var(--font-display); font-size: clamp(2.8rem, 9vw, 5.4rem); font-weight: 800;
+      letter-spacing: clamp(2px, 0.9vw, 6px); line-height: 1; direction: ltr; display: inline-block;
       background: linear-gradient(125deg, #ffffff 10%, #cbd5e1 42%, var(--accent-2) 72%, var(--accent) 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shimmerText 7s linear infinite;
-      margin-bottom: 14px;
+      background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmerText 7s linear infinite; margin-bottom: 12px;
       filter: drop-shadow(0 12px 35px rgba(var(--rgb-1), 0.25));
     }
+    @keyframes shimmerText { to { background-position: 200% center; } }
 
-    @keyframes shimmerText {
-      to { background-position: 200% center; }
-    }
-
-    .hero-headline {
-      font-size: clamp(1.45rem, 2.9vw, 2.15rem);
-      font-weight: 700;
-      line-height: 1.38;
-      color: #f1f5f9;
-      margin-bottom: 18px;
-    }
-
-    .hero-headline span {
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    .hero-headline { font-size: clamp(1.36rem, 3.1vw, 2.08rem); font-weight: 700; line-height: 1.4; color: #f1f5f9; margin-bottom: 16px; }
+    .hero-headline span { background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     .hero-type-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 16px;
-      border-radius: 14px;
-      background: rgba(12, 15, 26, 0.78);
-      border: 1px solid rgba(var(--rgb-2), 0.24);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 22px;
-      min-height: 46px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 14px; border-radius: 14px;
+      background: rgba(12, 15, 26, 0.8); border: 1px solid rgba(var(--rgb-2), 0.24);
+      font-size: 0.93rem; font-weight: 600; color: #e2e8f0;
+      margin-bottom: 18px; min-height: 46px; max-width: 100%; flex-wrap: wrap;
     }
-
-    .type-tag {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent-2);
-      background: rgba(var(--rgb-2), 0.12);
-      padding: 2px 8px;
-      border-radius: 6px;
-      direction: ltr;
-    }
-
-    .caret {
-      width: 2px;
-      height: 1.15em;
-      background: var(--accent-2);
-      animation: blink 0.85s infinite;
-    }
+    .type-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-2); background: rgba(var(--rgb-2), 0.12); padding: 2px 8px; border-radius: 6px; direction: ltr; }
+    .caret { width: 2px; height: 1.1em; background: var(--accent-2); animation: blink 0.85s infinite; }
     @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
-    .hero-desc {
-      color: var(--text-2);
-      font-size: 1.02rem;
-      max-width: 560px;
-      margin-bottom: 30px;
-      font-weight: 400;
-    }
+    .hero-desc { color: var(--text-2); font-size: 0.98rem; max-width: 565px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 24px; }
+    .hero-stack-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-tag { font-family: var(--font-mono); font-size: 0.73rem; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border); color: var(--text-2); direction: ltr; }
+    .pill-tag.py-fav { background: rgba(var(--rgb-2), 0.1); border-color: rgba(var(--rgb-2), 0.35); color: #fff; }
 
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 30px;
-    }
-
-    .hero-stack-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill-tag {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-      direction: ltr;
-    }
-
-    .pill-tag.py-fav {
-      background: rgba(var(--rgb-2), 0.1);
-      border-color: rgba(var(--rgb-2), 0.35);
-      color: #fff;
-    }
-
-    /* ================= ANIMATED BORDER BEAM STAGE CARD ================= */
+    /* ================= CODE STAGE CARD ================= */
     .beam-frame {
-      position: relative;
-      border-radius: var(--radius-xl);
-      padding: 1.5px;
-      background: conic-gradient(
-        from var(--beam-angle),
-        rgba(255,255,255,0.06) 0deg,
-        rgba(255,255,255,0.06) 260deg,
-        var(--accent) 310deg,
-        var(--accent-2) 340deg,
-        rgba(255,255,255,0.06) 360deg
-      );
+      position: relative; width: 100%; border-radius: var(--radius-xl); padding: 1.5px;
+      background: conic-gradient(from var(--beam-angle), rgba(255,255,255,0.06) 0deg, rgba(255,255,255,0.06) 260deg, var(--accent) 310deg, var(--accent-2) 340deg, rgba(255,255,255,0.06) 360deg);
       animation: spinBeam 6s linear infinite;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(var(--rgb-1), 0.14);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 50px rgba(var(--rgb-1), 0.14);
     }
+    @keyframes spinBeam { to { --beam-angle: 360deg; } }
 
-    @keyframes spinBeam {
-      to { --beam-angle: 360deg; }
-    }
-
-    .dev-stage {
-      background: linear-gradient(165deg, rgba(11, 14, 24, 0.96), rgba(5, 7, 13, 0.98));
-      border-radius: calc(var(--radius-xl) - 1.5px);
-      overflow: hidden;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .stage-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.025);
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
-
-    .win-lights {
-      display: flex;
-      gap: 7px;
-    }
-    .win-lights i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: block;
-    }
+    .dev-stage { background: linear-gradient(165deg, rgba(11, 14, 24, 0.96), rgba(5, 7, 13, 0.98)); border-radius: calc(var(--radius-xl) - 1.5px); overflow: hidden; direction: ltr; text-align: left; width: 100%; }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--border); gap: 10px; }
+    .win-lights { display: flex; gap: 6px; flex-shrink: 0; }
+    .win-lights i { width: 9px; height: 9px; border-radius: 50%; display: block; }
     .win-lights i:nth-child(1) { background: #fb7185; }
     .win-lights i:nth-child(2) { background: #fbbf24; }
     .win-lights i:nth-child(3) { background: #34d399; }
 
-    .stage-tabs {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-    }
+    .stage-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .stage-tabs::-webkit-scrollbar { display: none; }
+    .st-tab { font-family: var(--font-mono); font-size: 0.71rem; padding: 5px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text-3); cursor: pointer; transition: all 0.2s ease; white-space: nowrap; }
+    .st-tab.active, .st-tab:hover { color: #fff; background: rgba(var(--rgb-1), 0.16); border-color: rgba(var(--rgb-2), 0.3); }
 
-    .st-tab {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-3);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .st-tab.active, .st-tab:hover {
-      color: #fff;
-      background: rgba(var(--rgb-1), 0.16);
-      border-color: rgba(var(--rgb-2), 0.3);
-    }
+    .stage-body { padding: 16px 14px; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.8; min-height: 255px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .code-r { display: flex; gap: 12px; white-space: pre; }
+    .code-n { color: #334155; min-width: 16px; text-align: right; user-select: none; }
+    .c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-cl { color: #fbbf24; } .c-st { color: #34d399; } .c-cm { color: #64748b; font-style: italic; } .c-op { color: #f472b6; }
 
-    .stage-body {
-      padding: 20px 18px 16px;
-      font-family: var(--font-mono);
-      font-size: 0.81rem;
-      line-height: 1.82;
-      min-height: 278px;
-      overflow-x: auto;
-    }
+    .pipeline-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 12px 14px; border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.015); }
+    .pipe-node { padding: 7px 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); text-align: center; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-2); transition: all 0.35s ease; }
+    .pipe-node.lit { background: rgba(var(--rgb-1), 0.16); border-color: rgba(var(--rgb-2), 0.5); color: #fff; box-shadow: 0 0 16px rgba(var(--rgb-1), 0.28); }
+    .stage-foot { padding: 10px 14px; background: rgba(0, 0, 0, 0.35); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-3); flex-wrap: wrap; }
+    .stage-foot .ok { color: var(--emerald); display: inline-flex; align-items: center; gap: 6px; }
 
-    .code-r {
-      display: flex;
-      gap: 14px;
-    }
-    .code-n {
-      color: #334155;
-      min-width: 18px;
-      text-align: right;
-      user-select: none;
-    }
-
-    .c-kw { color: #c084fc; }
-    .c-fn { color: #38bdf8; }
-    .c-cl { color: #fbbf24; }
-    .c-st { color: #34d399; }
-    .c-cm { color: #64748b; font-style: italic; }
-    .c-op { color: #f472b6; }
-
-    /* Live Pipeline Architecture Strip inside Hero Card */
-    .pipeline-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 14px 18px;
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.015);
-    }
-
-    .pipe-node {
-      padding: 8px 6px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-2);
-      transition: all 0.35s ease;
-    }
-    .pipe-node.lit {
-      background: rgba(var(--rgb-1), 0.16);
-      border-color: rgba(var(--rgb-2), 0.5);
-      color: #fff;
-      box-shadow: 0 0 18px rgba(var(--rgb-1), 0.28);
-    }
-
-    .stage-foot {
-      padding: 10px 18px;
-      background: rgba(0, 0, 0, 0.35);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-3);
-    }
-
-    .stage-foot .ok {
-      color: var(--emerald);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* ================= SLEEK RUNNING CODE TICKER ================= */
-    .ticker-wrap {
-      padding: 18px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 9, 18, 0.65);
-      backdrop-filter: blur(12px);
-      overflow: hidden;
-      direction: ltr;
-    }
-
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      gap: 20px;
-      animation: tickerMove 32s linear infinite;
-    }
+    /* ================= TICKER ================= */
+    .ticker-wrap { padding: 15px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(7, 9, 18, 0.65); backdrop-filter: blur(12px); overflow: hidden; direction: ltr; }
+    .ticker-track { display: flex; width: max-content; gap: 15px; animation: tickerMove 34s linear infinite; }
     .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tk-pill { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 8px; }
+    .tk-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
 
-    @keyframes tickerMove {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    .tk-pill {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-2);
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tk-pill i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 8px var(--accent-2);
-    }
-
-    /* ================= SECTIONS & HEADINGS ================= */
-    .section {
-      padding: 94px 0;
-      position: relative;
-    }
-
-    .sec-header {
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 56px;
-    }
-
-    .sec-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 2px;
-      color: var(--accent-2);
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(var(--rgb-2), 0.08);
-      border: 1px solid rgba(var(--rgb-2), 0.24);
-      margin-bottom: 16px;
-      direction: ltr;
-    }
-
-    .sec-title {
-      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.24;
-      margin-bottom: 14px;
-      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .sec-sub {
-      color: var(--text-2);
-      font-size: 1rem;
-    }
+    /* ================= SECTIONS ================= */
+    .section { padding: 84px 0; position: relative; }
+    .sec-header { text-align: center; max-width: 700px; margin: 0 auto 46px; }
+    .sec-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.73rem; letter-spacing: 2px; color: var(--accent-2); padding: 5px 14px; border-radius: 999px; background: rgba(var(--rgb-2), 0.08); border: 1px solid rgba(var(--rgb-2), 0.24); margin-bottom: 14px; direction: ltr; }
+    .sec-title { font-size: clamp(1.7rem, 4.2vw, 2.6rem); font-weight: 700; line-height: 1.28; margin-bottom: 12px; background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sec-sub { color: var(--text-2); font-size: 0.97rem; }
 
     /* ================= LUXURY GLASS CARD ================= */
     .lux-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      backdrop-filter: blur(20px) saturate(140%);
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); backdrop-filter: blur(20px) saturate(140%);
       -webkit-backdrop-filter: blur(20px) saturate(140%);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.09);
       overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
     }
-
     .lux-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(var(--rgb-2), 0.13), transparent 62%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
+      opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+    }
+    @media (hover: hover) {
+      .lux-card:hover { transform: translateY(-5px); border-color: rgba(var(--rgb-2), 0.35); box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+      .lux-card:hover::before { opacity: 1; }
     }
 
-    .lux-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(var(--rgb-2), 0.35);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    /* ================= PYTHON LIBRARIES & API ARSENAL ================= */
+    .py-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .py-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .py-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .py-badge { font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 11px; border-radius: 999px; background: rgba(var(--rgb-2), 0.12); border: 1px solid rgba(var(--rgb-2), 0.3); color: var(--accent-2); direction: ltr; }
+    .py-card h3 { font-size: 1.22rem; font-weight: 700; margin-top: 10px; margin-bottom: 8px; }
+    .py-card p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+    .lib-tags { display: flex; flex-wrap: wrap; gap: 7px; direction: ltr; justify-content: flex-end; }
+    .lib-tag {
+      font-family: var(--font-mono); font-size: 0.73rem; padding: 5px 10px; border-radius: 8px;
+      background: rgba(4, 6, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.1); color: #e2e8f0;
     }
-    .lux-card:hover::before { opacity: 1; }
+    .lib-tag.hot { border-color: rgba(var(--rgb-2), 0.4); color: var(--accent-2); }
 
-    /* ================= PERSONAL PROFILE BENTO ================= */
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 22px;
+    .api-endpoints-box {
+      margin-top: 22px; padding: 22px 26px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      direction: ltr; text-align: left;
     }
+    .ep-item {
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(4, 6, 12, 0.65); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.74rem;
+    }
+    .ep-method { display: inline-block; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.66rem; margin-bottom: 6px; }
+    .ep-get { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .ep-post { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .ep-ws { background: rgba(192, 132, 252, 0.16); color: #c084fc; }
+    .ep-path { display: block; color: #f8fafc; font-weight: 600; margin-bottom: 3px; word-break: break-all; }
+    .ep-note { color: var(--text-3); font-size: 0.69rem; }
 
-    .b-identity {
-      grid-column: span 7;
-      padding: 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .b-python {
-      grid-column: span 5;
-      padding: 36px;
-      background: linear-gradient(155deg, rgba(var(--rgb-1), 0.16), rgba(11, 14, 24, 0.85) 55%, rgba(var(--rgb-2), 0.12));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-    }
-
-    .b-metric {
-      grid-column: span 4;
-      padding: 26px;
-    }
-
-    .id-head {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .id-badge {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      padding: 2px;
-      flex-shrink: 0;
-      box-shadow: 0 12px 30px rgba(var(--rgb-1), 0.35);
-    }
-
-    .id-badge-in {
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-      background: #060810;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.4rem;
-      letter-spacing: 1px;
-      color: #fff;
-    }
-
-    .id-meta h3 {
-      font-size: 1.42rem;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .id-meta span {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--accent-2);
-      direction: ltr;
-      display: inline-block;
-    }
-
-    .id-bio {
-      color: #cbd5e1;
-      font-size: 1.01rem;
-      line-height: 1.85;
-    }
-
-    .id-grid-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .id-stat {
-      padding: 15px 12px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.028);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .id-stat strong {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-    .id-stat small {
-      font-size: 0.78rem;
-      color: var(--text-2);
-    }
-
-    .py-star {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      width: fit-content;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(234, 179, 8, 0.12);
-      border: 1px solid rgba(234, 179, 8, 0.38);
-      color: #fde047;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .py-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      direction: ltr;
-      justify-content: flex-end;
-    }
-
-    .py-chip {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(4, 6, 12, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-    }
-
-    .metric-ico {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(var(--rgb-1), 0.2), rgba(var(--rgb-2), 0.12));
-      border: 1px solid rgba(var(--rgb-2), 0.28);
-      display: grid;
-      place-items: center;
-      color: var(--accent-2);
-      margin-bottom: 16px;
-    }
-
-    .b-metric h4 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-    .b-metric p {
-      font-size: 0.91rem;
-      color: var(--text-2);
-    }
-
-    /* ================= SERVICES ARCHITECTURE ================= */
-    .srv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .srv-item {
-      padding: 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .srv-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
+    /* ================= SERVICES (DYNAMICALLY RENDERED) ================= */
+    .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .srv-item { padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .srv-item.is-closed { opacity: 0.62; border-color: rgba(244, 63, 94, 0.25); }
+    .srv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .srv-icon-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 52px; height: 52px; border-radius: 15px;
       background: linear-gradient(135deg, rgba(var(--rgb-1), 0.22), rgba(var(--rgb-2), 0.12));
       border: 1px solid rgba(var(--rgb-2), 0.3);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      box-shadow: 0 10px 25px rgba(var(--rgb-1), 0.22);
+      display: grid; place-items: center; color: #fff; font-size: 1.3rem;
+      box-shadow: 0 10px 24px rgba(var(--rgb-1), 0.22);
     }
-
-    .srv-right-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
-    .srv-num {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.14);
-      line-height: 1;
-    }
-
+    .srv-right-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .srv-num { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: rgba(255, 255, 255, 0.14); line-height: 1; }
     .srv-avail {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6ee7b7;
+      font-size: 0.73rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #6ee7b7;
     }
-
-    .srv-item h3 {
-      font-size: 1.38rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+    .srv-avail.closed {
+      background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.38); color: #fda4af;
     }
-
-    .srv-item p {
-      color: var(--text-2);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
-    }
-
-    .srv-list {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-    }
-
-    .srv-list li {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .srv-list li svg {
-      width: 15px;
-      height: 15px;
-      color: var(--accent-2);
-      flex-shrink: 0;
-    }
-
-    .srv-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .srv-pricing {
-      font-size: 0.83rem;
-      color: var(--text-3);
-      font-weight: 500;
-    }
-
+    .srv-item h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 9px; }
+    .srv-item p { color: var(--text-2); font-size: 0.93rem; margin-bottom: 16px; }
+    .srv-list { list-style: none; display: grid; gap: 8px; }
+    .srv-list li { font-size: 0.89rem; color: #cbd5e1; display: flex; align-items: center; gap: 9px; }
+    .srv-list li svg { width: 15px; height: 15px; color: var(--accent-2); flex-shrink: 0; }
+    .srv-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .srv-pricing { font-size: 0.82rem; color: var(--text-3); font-weight: 500; }
     .srv-trigger {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-hi);
-      color: #fff;
-      font-family: var(--font-ar);
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.25s ease;
+      background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border-hi); color: #fff;
+      font-family: var(--font-ar); font-size: 0.85rem; font-weight: 600;
+      padding: 9px 16px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.25s ease;
     }
+    .srv-trigger:hover:not(:disabled) { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #030408; }
+    .srv-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .srv-trigger:hover {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-color: transparent;
-      color: #030408;
-      transform: translateX(-3px);
+    /* ================= ORDER GUIDE & BUILDER ================= */
+    .order-brief-card {
+      padding: 26px 28px; margin-bottom: 24px;
+      background: linear-gradient(135deg, rgba(var(--rgb-1), 0.14), rgba(12, 15, 26, 0.82) 55%, rgba(16, 185, 129, 0.1));
+      border-color: rgba(var(--rgb-2), 0.26);
     }
-
-    /* ================= PROJECT CONFIGURATOR + REALISTIC TELEGRAM UI ================= */
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 26px;
-      align-items: start;
+    .brief-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .brief-title-box h3 { font-size: 1.22rem; font-weight: 700; margin-bottom: 4px; }
+    .brief-title-box p { font-size: 0.91rem; color: var(--text-2); }
+    .pay-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #6ee7b7; font-size: 0.87rem; font-weight: 700;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
     }
-
-    .config-card {
-      padding: 36px;
-    }
-
-    .cfg-group {
-      margin-bottom: 26px;
-    }
-    .cfg-group:last-child { margin-bottom: 0; }
-
-    .cfg-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-bottom: 13px;
-      color: #f1f5f9;
-    }
-
-    .cfg-step {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: rgba(var(--rgb-1), 0.2);
-      border: 1px solid rgba(var(--rgb-2), 0.4);
-      color: var(--accent-2);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .opt-chip {
-      padding: 9px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-      font-family: var(--font-ar);
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .opt-chip:hover {
-      border-color: rgba(var(--rgb-2), 0.45);
-      color: #fff;
-    }
-
-    .opt-chip.selected {
+    .guide-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .g-step { padding: 16px; border-radius: 16px; background: rgba(4, 6, 12, 0.55); border: 1px solid var(--border); display: flex; align-items: flex-start; gap: 12px; }
+    .g-num {
+      width: 28px; height: 28px; border-radius: 9px;
       background: linear-gradient(135deg, rgba(var(--rgb-1), 0.28), rgba(var(--rgb-2), 0.2));
-      border-color: var(--accent-2);
-      color: #fff;
-      box-shadow: 0 0 22px rgba(var(--rgb-1), 0.25);
+      border: 1px solid rgba(var(--rgb-2), 0.4); color: #fff; font-family: var(--font-mono);
+      font-size: 0.8rem; font-weight: 700; display: grid; place-items: center; flex-shrink: 0;
     }
+    .g-step h4 { font-size: 0.94rem; font-weight: 700; margin-bottom: 3px; color: #fff; }
+    .g-step p { font-size: 0.83rem; color: var(--text-2); line-height: 1.6; }
+
+    .builder-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: start; }
+    .config-card { padding: 30px; }
+    .cfg-group { margin-bottom: 24px; }
+    .cfg-group:last-child { margin-bottom: 0; }
+    .cfg-title { display: flex; align-items: center; gap: 10px; font-size: 0.96rem; font-weight: 700; margin-bottom: 12px; color: #f1f5f9; }
+    .cfg-step { width: 24px; height: 24px; border-radius: 8px; background: rgba(var(--rgb-1), 0.2); border: 1px solid rgba(var(--rgb-2), 0.4); color: var(--accent-2); font-family: var(--font-mono); font-size: 0.76rem; display: grid; place-items: center; flex-shrink: 0; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-chip { padding: 9px 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border); color: var(--text-2); font-family: var(--font-ar); font-size: 0.87rem; font-weight: 500; cursor: pointer; transition: all 0.22s ease; }
+    .opt-chip:hover { border-color: rgba(var(--rgb-2), 0.45); color: #fff; }
+    .opt-chip.selected { background: linear-gradient(135deg, rgba(var(--rgb-1), 0.28), rgba(var(--rgb-2), 0.2)); border-color: var(--accent-2); color: #fff; box-shadow: 0 0 20px rgba(var(--rgb-1), 0.24); }
+    .inp-hint { font-size: 0.82rem; color: var(--text-2); margin-bottom: 10px; line-height: 1.6; }
 
     .inp {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: rgba(4, 6, 12, 0.7);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-family: var(--font-ar);
-      font-size: 0.94rem;
-      outline: none;
+      width: 100%; padding: 12px 15px; border-radius: 14px;
+      background: rgba(4, 6, 12, 0.74); border: 1px solid var(--border);
+      color: #fff; font-family: var(--font-ar); font-size: 0.93rem; outline: none;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .inp:focus {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 3px rgba(var(--rgb-2), 0.16);
-    }
-    .inp + .inp { margin-top: 12px; }
-    textarea.inp { min-height: 104px; resize: vertical; }
+    .inp:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(var(--rgb-2), 0.16); }
+    .inp + .inp { margin-top: 11px; }
+    textarea.inp { min-height: 112px; resize: vertical; }
 
-    /* Realistic Telegram Dark Chat Frame */
-    .tg-device {
-      position: sticky;
-      top: 94px;
-      border-radius: var(--radius-xl);
-      background: #0e1621;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.65);
-    }
-
-    .tg-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      background: #17212b;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .tg-user {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .tg-ava {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: #030408;
-    }
-
-    .tg-name-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .tg-sub {
-      font-size: 0.76rem;
-      color: #6ab2f2;
-      font-family: var(--font-mono);
-      direction: ltr;
-      display: block;
-    }
-
+    /* Realistic Telegram Chat Preview */
+    .tg-device { position: sticky; top: 90px; border-radius: var(--radius-xl); background: #0e1621; border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65); }
+    .tg-header { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; background: #17212b; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .tg-user { display: flex; align-items: center; gap: 11px; }
+    .tg-ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 0.88rem; color: #030408; }
+    .tg-name-row { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 0.94rem; }
+    .tg-sub { font-size: 0.74rem; color: #6ab2f2; font-family: var(--font-mono); direction: ltr; display: block; }
     .tg-chat-area {
-      padding: 20px 18px;
-      min-height: 250px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(var(--rgb-1), 0.12), transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(var(--rgb-2), 0.08), transparent 50%),
-        #0e1621;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 12px;
+      padding: 18px 16px; min-height: 245px;
+      background: radial-gradient(circle at 20% 20%, rgba(var(--rgb-1), 0.12), transparent 50%), radial-gradient(circle at 80% 80%, rgba(var(--rgb-2), 0.08), transparent 50%), #0e1621;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 12px;
     }
-
-    .tg-date-pill {
-      align-self: center;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      background: rgba(23, 33, 43, 0.85);
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .tg-msg-out {
-      align-self: flex-start;
-      max-width: 96%;
-      background: #2b5278;
-      color: #f8fafc;
-      padding: 13px 15px 10px;
-      border-radius: 16px 4px 16px 16px;
-      font-size: 0.91rem;
-      line-height: 1.78;
-      white-space: pre-line;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .tg-msg-meta {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 5px;
-      font-size: 0.68rem;
-      color: #9ec5e8;
-      margin-top: 6px;
-      direction: ltr;
-    }
-
-    .tg-footer-bar {
-      padding: 16px 18px;
-      background: #17212b;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      display: grid;
-      gap: 10px;
-    }
-
+    .tg-date-pill { align-self: center; font-size: 0.72rem; color: #94a3b8; background: rgba(23, 33, 43, 0.85); padding: 3px 12px; border-radius: 999px; }
+    .tg-msg-out { align-self: flex-start; max-width: 96%; background: #2b5278; color: #f8fafc; padding: 13px 15px 10px; border-radius: 16px 4px 16px 16px; font-size: 0.9rem; line-height: 1.78; white-space: pre-line; word-break: break-word; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+    .tg-msg-meta { display: flex; align-items: center; justify-content: flex-end; gap: 5px; font-size: 0.67rem; color: #9ec5e8; margin-top: 6px; direction: ltr; }
+    .tg-footer-bar { padding: 15px 16px; background: #17212b; border-top: 1px solid rgba(255, 255, 255, 0.06); display: grid; gap: 10px; }
     .tg-footer-bar .btn { width: 100%; border-radius: 14px; }
+    .instant-note { text-align: center; font-size: 0.78rem; color: #94a3b8; }
 
-    /* ================= INTERACTIVE TERMINAL ================= */
-    .cli-box {
-      max-width: 880px;
-      margin-inline: auto;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .cli-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 18px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-2);
-    }
-
-    .cli-quick {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(4, 6, 12, 0.4);
-    }
-
-    .cli-btn {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 5px 12px;
-      border-radius: 8px;
-      background: rgba(var(--rgb-1), 0.14);
-      border: 1px solid rgba(var(--rgb-2), 0.28);
-      color: var(--accent-2);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .cli-btn:hover {
-      background: rgba(var(--rgb-1), 0.3);
-      color: #fff;
-    }
-
-    .cli-out {
-      padding: 18px 20px;
-      font-family: var(--font-mono);
-      font-size: 0.83rem;
-      min-height: 190px;
-      max-height: 270px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: rgba(3, 4, 8, 0.72);
-    }
-
+    /* ================= INTERACTIVE CONSOLE ================= */
+    .cli-box { max-width: 880px; margin-inline: auto; direction: ltr; text-align: left; }
+    .cli-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-2); gap: 8px; flex-wrap: wrap; }
+    .cli-quick { display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 16px; border-bottom: 1px solid var(--border); background: rgba(4, 6, 12, 0.4); }
+    .cli-btn { font-family: var(--font-mono); font-size: 0.74rem; padding: 6px 12px; border-radius: 8px; background: rgba(var(--rgb-1), 0.14); border: 1px solid rgba(var(--rgb-2), 0.28); color: var(--accent-2); cursor: pointer; transition: all 0.2s ease; }
+    .cli-btn:hover { background: rgba(var(--rgb-1), 0.3); color: #fff; }
+    .cli-out { padding: 16px; font-family: var(--font-mono); font-size: 0.81rem; min-height: 180px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; background: rgba(3, 4, 8, 0.72); }
     .cli-line { white-space: pre-wrap; word-break: break-word; }
     .cli-prompt { color: var(--accent-2); font-weight: 700; }
-
-    .cli-form {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      border-top: 1px solid var(--border);
-      background: rgba(12, 15, 26, 0.7);
-      font-family: var(--font-mono);
-    }
-
-    .cli-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-    }
+    .cli-form { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); background: rgba(12, 15, 26, 0.7); font-family: var(--font-mono); }
+    .cli-input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-family: var(--font-mono); font-size: 0.84rem; }
 
     /* ================= FOOTER ================= */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      background: rgba(3, 4, 8, 0.85);
-      margin-top: 20px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; background: rgba(3, 4, 8, 0.88); margin-top: 16px; }
+    .foot-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; color: var(--text-3); font-size: 0.86rem; }
+    .foot-logo { font-family: var(--font-display); font-weight: 800; letter-spacing: 3px; color: #fff; direction: ltr; }
+    .foot-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .foot-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      color: var(--text-3);
-      font-size: 0.88rem;
-    }
-
-    .foot-logo {
-      font-family: var(--font-display);
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #fff;
-      direction: ltr;
-    }
-
-    /* Floating Action Pill */
-    .fab-tg {
-      position: fixed;
-      bottom: 22px;
-      left: 22px;
-      z-index: 950;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 19px;
-      border-radius: 999px;
-      background: rgba(10, 14, 24, 0.86);
+    /* ================= ADMIN PANEL MODAL ================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 2600;
+      background: rgba(2, 3, 8, 0.84);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(var(--rgb-2), 0.45);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--rgb-1), 0.25);
-      transition: all 0.28s ease;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      background: #0a0d18;
+      border: 1px solid rgba(var(--rgb-2), 0.32);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
     }
 
+    .admin-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-head h3 { font-size: 1.08rem; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+    .admin-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      color: #fff; cursor: pointer; font-size: 1.1rem; display: grid; place-items: center;
+    }
+    .admin-close:hover { background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.5); }
+
+    .admin-body { padding: 22px; overflow-y: auto; flex: 1; }
+
+    .login-box { max-width: 380px; margin: 16px auto; text-align: center; }
+    .login-box h4 { font-size: 1.25rem; margin-bottom: 6px; }
+    .login-box p { font-size: 0.86rem; color: var(--text-2); margin-bottom: 20px; }
+    .login-err { color: #fb7185; font-size: 0.83rem; margin-top: 10px; min-height: 20px; }
+
+    .admin-tabs {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .a-tab {
+      padding: 8px 15px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--text-2); font-family: var(--font-ar); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .a-tab.active, .a-tab:hover { background: rgba(var(--rgb-1), 0.22); border-color: var(--accent-2); color: #fff; }
+
+    .a-panel { display: none; }
+    .a-panel.active { display: block; }
+
+    .a-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .a-stat {
+      padding: 14px 12px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); text-align: center;
+    }
+    .a-stat strong { display: block; font-family: var(--font-mono); font-size: 1.2rem; color: var(--accent-2); }
+    .a-stat small { font-size: 0.76rem; color: var(--text-2); }
+
+    .a-srv-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .a-srv-info strong { display: block; font-size: 0.94rem; }
+    .a-srv-info small { font-size: 0.78rem; color: var(--text-2); }
+    .a-srv-btns { display: flex; align-items: center; gap: 8px; }
+
+    .switch-btn {
+      padding: 6px 14px; border-radius: 999px; font-family: var(--font-ar);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; border: 1px solid transparent;
+    }
+    .switch-btn.on { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .switch-btn.off { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+
+    .a-section-card {
+      padding: 18px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .a-section-card h4 { font-size: 0.98rem; margin-bottom: 12px; color: #fff; }
+    .a-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+    .a-log-list {
+      max-height: 170px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-2);
+    }
+    .a-log-item { padding: 8px 10px; border-radius: 9px; background: rgba(4, 6, 12, 0.7); border: 1px solid var(--border); }
+
+    .export-banner {
+      padding: 16px 18px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(var(--rgb-1), 0.18), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(var(--rgb-2), 0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .export-banner p { font-size: 0.84rem; color: #cbd5e1; max-width: 470px; }
+
+    /* Floating Telegram & Toast */
+    .fab-tg {
+      position: fixed; bottom: 20px; left: 18px; z-index: 950;
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 17px; border-radius: 999px;
+      background: rgba(10, 14, 24, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(var(--rgb-2), 0.45); color: #fff; font-weight: 600; font-size: 0.86rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--rgb-1), 0.25); transition: all 0.28s ease;
+    }
     .fab-tg svg { color: var(--accent-2); }
-    .fab-tg:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-2);
-      box-shadow: 0 18px 42px rgba(var(--rgb-1), 0.42);
-    }
+    .fab-tg:hover { transform: translateY(-3px); border-color: var(--accent-2); }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 1500;
-      padding: 12px 20px;
-      border-radius: 14px;
-      background: rgba(12, 16, 28, 0.96);
-      border: 1px solid rgba(var(--rgb-2), 0.55);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
+      position: fixed; bottom: 22px; right: 18px; z-index: 2900;
+      padding: 12px 18px; border-radius: 14px;
+      background: rgba(12, 16, 28, 0.96); border: 1px solid rgba(var(--rgb-2), 0.55);
+      color: #fff; font-weight: 600; font-size: 0.86rem;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      transform: translateY(16px);
-      pointer-events: none;
-      transition: all 0.28s ease;
+      opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.28s ease;
+      max-width: 340px;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= RESPONSIVE (MOBILE + TABLET + DESKTOP) ================= */
     @media (max-width: 1024px) {
-      .hero-inner, .builder-grid { grid-template-columns: 1fr; }
-      .b-identity, .b-python { grid-column: span 12; }
-      .b-metric { grid-column: span 4; }
+      .hero-inner, .builder-grid { grid-template-columns: 1fr; gap: 32px; }
+      .py-grid { grid-template-columns: 1fr; }
+      .api-endpoints-box { grid-template-columns: repeat(2, 1fr); }
+      .guide-steps { grid-template-columns: 1fr; }
       .tg-device { position: static; }
     }
 
     @media (max-width: 820px) {
-      .nav-bar { border-radius: 20px; }
+      .container { padding-inline: 16px; }
+      .nav-bar { border-radius: 18px; padding: 8px 12px; }
       .burger { display: inline-flex; }
       .nav-desk-cta { display: none; }
       .nav-menu {
-        position: fixed;
-        top: 82px;
-        right: 4.5%;
-        left: 4.5%;
-        flex-direction: column;
-        padding: 18px;
-        border-radius: 22px;
-        background: rgba(8, 10, 18, 0.96);
-        backdrop-filter: blur(22px);
-        border: 1px solid rgba(var(--rgb-2), 0.3);
-        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.8);
-        display: none;
+        position: fixed; top: 74px; right: 16px; left: 16px; flex-direction: column;
+        padding: 16px; border-radius: 20px; background: rgba(8, 10, 18, 0.97);
+        backdrop-filter: blur(22px); border: 1px solid rgba(var(--rgb-2), 0.3);
+        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.85); display: none; gap: 6px;
       }
+      body.has-broadcast .nav-menu { top: 112px; }
       .nav-menu.open { display: flex; }
-      .nav-menu a { width: 100%; text-align: center; padding: 10px; }
-      .srv-grid { grid-template-columns: 1fr; }
-      .b-metric { grid-column: span 12; }
-      .hero { padding: 124px 0 64px; }
-      .section { padding: 68px 0; }
+      .nav-menu a { width: 100%; text-align: center; padding: 11px; font-size: 0.95rem; }
+      .srv-grid { grid-template-columns: 1fr; gap: 18px; }
+      .hero { padding: 106px 0 54px; }
+      body.has-broadcast .hero { padding-top: 148px; }
+      .section { padding: 58px 0; }
+      .sec-header { margin-bottom: 34px; }
+      .a-stats { grid-template-columns: repeat(2, 1fr); }
+      .a-row-2 { grid-template-columns: 1fr; }
       .fab-tg span { display: none; }
-      .fab-tg { padding: 13px; }
+      .fab-tg { padding: 13px; bottom: 16px; left: 16px; }
     }
 
-    @media (max-width: 520px) {
-      .id-grid-stats { grid-template-columns: 1fr; }
-      .b-identity, .b-python, .srv-item, .config-card { padding: 24px; }
+    @media (max-width: 540px) {
+      .container { padding-inline: 14px; }
+      .hero-cta .btn { width: 100%; }
+      .srv-item, .config-card, .order-brief-card, .py-card { padding: 20px 18px; border-radius: 20px; }
+      .api-endpoints-box { grid-template-columns: 1fr; padding: 16px; }
+      .stage-body { font-size: 0.72rem; padding: 14px 12px; min-height: 225px; }
       .pipeline-bar { grid-template-columns: repeat(2, 1fr); }
+      .pay-badge { width: 100%; justify-content: center; font-size: 0.84rem; }
+      .foot-inner { flex-direction: column; text-align: center; }
+      .cli-out { font-size: 0.75rem; }
+      .admin-body { padding: 16px; }
     }
   </style>
 </head>
 <body data-theme="midnight">
 
-  <!-- Scroll Beam -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Fast Luxury Preloader -->
+  <!-- Live Broadcast Banner -->
+  <div class="broadcast-bar" id="broadcastBar">
+    <span id="broadcastText"></span>
+    <button class="broadcast-close" id="broadcastClose" aria-label="إغلاق">×</button>
+  </div>
+
+  <!-- Maintenance Mode Overlay -->
+  <div class="maint-overlay" id="maintOverlay">
+    <div class="maint-card">
+      <div style="font-family:var(--font-display); font-size:2rem; font-weight:800; letter-spacing:4px; margin-bottom:10px; color:var(--accent-2);">AKIRA</div>
+      <h2 style="font-size:1.35rem; margin-bottom:10px;">الموقع في وضع التحديث والصيانة</h2>
+      <p id="maintMsgText" style="color:var(--text-2); font-size:0.95rem; margin-bottom:24px;">جاري إضافة تطويرات ومميزات جديدة حالياً، تقدر تتواصل مع المطور مباشرة على تليجرام.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-primary" id="maintTgLink">تواصل مع المطور @Eng_garbia</a>
+        <button type="button" class="btn btn-glass btn-sm" id="maintAdminTrigger">دخول الأدمن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fast Preloader -->
   <div class="preloader" id="preloader">
     <div class="pre-box">
       <div class="pre-logo">AKIRA</div>
@@ -1569,7 +802,7 @@
     </div>
   </div>
 
-  <!-- Multi-Layer Dynamic Code & Aurora Background -->
+  <!-- Dynamic Code & Aurora Background -->
   <canvas id="code-stage"></canvas>
   <div class="aurora-layer">
     <div class="aurora-orb one"></div>
@@ -1579,7 +812,7 @@
   <div class="grid-mesh"></div>
   <div class="cursor-aura" id="cursorAura"></div>
 
-  <!-- Floating Pill Navbar -->
+  <!-- Navbar -->
   <header class="header-wrap" id="headerWrap">
     <div class="container">
       <nav class="nav-bar">
@@ -1591,22 +824,33 @@
         </a>
 
         <ul class="nav-menu" id="navMenu">
-          <li><a href="#identity">الهوية</a></li>
+          <li><a href="#python-api">بايثون والـ APIs</a></li>
           <li><a href="#services">الخدمات</a></li>
-          <li><a href="#builder">ابني مشروعك</a></li>
+          <li><a href="#builder">اطلب مشروعك</a></li>
           <li><a href="#terminal">الكونسول</a></li>
         </ul>
 
         <div class="nav-actions">
-          <div class="palette-bar" title="اختر الإضاءة">
+          <!-- Site Notifications Bell -->
+          <button class="icon-circle-btn" id="notifBellBtn" title="تفعيل إشعارات الموقع" aria-label="تفعيل إشعارات الموقع">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+
+          <!-- Admin Panel Lock Icon -->
+          <button class="icon-circle-btn" id="openAdminBtn" title="لوحة تحكم الأدمن" aria-label="لوحة تحكم الأدمن">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+
+          <div class="palette-bar" title="تغيير الإضاءة">
             <button class="p-dot active" data-t="midnight" aria-label="أزرق ليلي"></button>
-            <button class="p-dot" data-t="obsidian-gold" aria-label="أسود وذهبي ملكي"></button>
-            <button class="p-dot" data-t="cyber-emerald" aria-label="زمردي برمجي"></button>
+            <button class="p-dot" data-t="obsidian-gold" aria-label="أسود وذهبي"></button>
+            <button class="p-dot" data-t="cyber-emerald" aria-label="زمردي"></button>
           </div>
 
-          <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-desk-cta">
+          <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-desk-cta tg-dynamic-link">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-            @Eng_garbia
+            <span class="tg-handle-txt">@Eng_garbia</span>
           </a>
 
           <button class="burger" id="burgerBtn" aria-label="القائمة">
@@ -1622,54 +866,54 @@
     <div class="container hero-inner">
       <div class="reveal in">
         <div class="status-chip">
-          <span class="status-pulse"></span>
-          <span>متاح لتنفيذ المشاريع البرمجية والأنظمة الخاصة</span>
+          <span class="status-pulse" id="statusPulse"></span>
+          <span id="statusText">متوفر برمجة وتنفيذ المشاريع الآن • جميع طرق الدفع متاحة</span>
         </div>
 
         <div class="hero-wordmark">AKIRA</div>
 
         <h1 class="hero-headline">
-          هندسة وتطوير <span>البوتات، المواقع، التطبيقات والـ APIs</span>
+          متوفر برمجة وتطوير <span>بوتات تليجرام، مواقع، تطبيقات أندرويد و APIs</span>
         </h1>
 
         <div class="hero-type-bar">
-          <span class="type-tag">DEV://</span>
+          <span class="type-tag">PYTHON://</span>
           <span id="typeSlot"></span>
           <span class="caret"></span>
         </div>
 
         <p class="hero-desc">
-          تصميم وبناء أنظمة رقمية متكاملة بكود نظيف وأداء فائق — من بوتات تليجرام المتقدمة ومواقع الويب الحديثة إلى تطبيقات الأندرويد وربط وبرمجة الـ APIs. الاعتماد الأساسي على <strong>Python</strong> و <strong>HTML</strong> لتحويل أي فكرة إلى مشروع شغال بثبات واحترافية.
+          برمجة أنظمة احترافية من الصفر بلغة <strong>Python</strong> وأقوى مكاتبها مع <strong>HTML</strong> وتقنيات الويب الحديثة — بناء وتوصيل الـ <strong>APIs</strong>، أتمتة الطلبات، بوتات تليجرام سريعة، ومواقع متجاوبة 100% على الموبايل والكمبيوتر.
         </p>
 
         <div class="hero-cta">
           <a href="#builder" class="btn btn-primary">
-            ابني مشروعك الآن
+            اطلب مشروعك الآن
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5-7 7 7 7"/></svg>
           </a>
-          <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-glass">
-            تواصل مباشر تليجرام
-          </a>
+          <button type="button" class="btn btn-glass" id="heroNotifBtn">
+            🔔 تفعيل إشعارات الموقع
+          </button>
         </div>
 
         <div class="hero-stack-row">
-          <span class="pill-tag py-fav">★ Python Core</span>
-          <span class="pill-tag">HTML5 &amp; Web</span>
+          <span class="pill-tag py-fav">★ Python &amp; Libraries</span>
+          <span class="pill-tag">REST APIs &amp; Webhooks</span>
           <span class="pill-tag">Telegram Bots</span>
+          <span class="pill-tag">HTML5 / Web</span>
           <span class="pill-tag">Android Apps</span>
-          <span class="pill-tag">API Architecture</span>
         </div>
       </div>
 
       <!-- Spinning Light-Beam Interactive Code Stage -->
-      <div class="beam-frame reveal in" id="stageCard">
+      <div class="beam-frame reveal in">
         <div class="dev-stage">
           <div class="stage-top">
             <div class="win-lights"><i></i><i></i><i></i></div>
             <div class="stage-tabs">
-              <button class="st-tab active" data-tab="arch">akira.py</button>
-              <button class="st-tab" data-tab="bots">telegram_bot.py</button>
-              <button class="st-tab" data-tab="apis">api_gateway.py</button>
+              <button class="st-tab active" data-tab="arch">akira_engine.py</button>
+              <button class="st-tab" data-tab="bots">bot_async.py</button>
+              <button class="st-tab" data-tab="apis">api_bridge.py</button>
             </div>
           </div>
 
@@ -1677,246 +921,151 @@
 
           <div class="pipeline-bar">
             <div class="pipe-node lit" data-p="0">01. PYTHON</div>
-            <div class="pipe-node" data-p="1">02. TG BOTS</div>
-            <div class="pipe-node" data-p="2">03. WEB/APP</div>
-            <div class="pipe-node" data-p="3">04. REST API</div>
+            <div class="pipe-node" data-p="1">02. LIBRARIES</div>
+            <div class="pipe-node" data-p="2">03. REST API</div>
+            <div class="pipe-node" data-p="3">04. DEPLOY</div>
           </div>
 
           <div class="stage-foot">
-            <span class="ok">● <span id="livePulseTxt">Runtime Active • Zero Latency</span></span>
-            <span>@Eng_garbia</span>
+            <span class="ok">● <span id="livePulseTxt">Python 3.12 • API Gateway Ready</span></span>
+            <span class="tg-handle-txt">@Eng_garbia</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Running Tech Ribbon -->
+  <!-- Running Tech & Libraries Ribbon -->
   <div class="ticker-wrap" aria-hidden="true">
     <div class="ticker-track">
-      <div class="tk-pill"><i></i> PYTHON 3.12</div>
-      <div class="tk-pill"><i></i> TELEGRAM BOT API</div>
-      <div class="tk-pill"><i></i> TELETHON ASYNC</div>
-      <div class="tk-pill"><i></i> HTML5 &amp; MODERN UI</div>
-      <div class="tk-pill"><i></i> REST API &amp; WEBHOOKS</div>
-      <div class="tk-pill"><i></i> ANDROID DEVELOPMENT</div>
-      <div class="tk-pill"><i></i> FASTAPI / FLASK</div>
-      <div class="tk-pill"><i></i> CUSTOM AUTOMATION</div>
-      <!-- seamless duplicate -->
-      <div class="tk-pill"><i></i> PYTHON 3.12</div>
-      <div class="tk-pill"><i></i> TELEGRAM BOT API</div>
-      <div class="tk-pill"><i></i> TELETHON ASYNC</div>
-      <div class="tk-pill"><i></i> HTML5 &amp; MODERN UI</div>
-      <div class="tk-pill"><i></i> REST API &amp; WEBHOOKS</div>
-      <div class="tk-pill"><i></i> ANDROID DEVELOPMENT</div>
-      <div class="tk-pill"><i></i> FASTAPI / FLASK</div>
-      <div class="tk-pill"><i></i> CUSTOM AUTOMATION</div>
+      <div class="tk-pill"><i></i> PYTHON 3.12 CORE</div>
+      <div class="tk-pill"><i></i> TELETHON / PYTELEGRAMBOTAPI</div>
+      <div class="tk-pill"><i></i> FASTAPI &amp; FLASK</div>
+      <div class="tk-pill"><i></i> ASYNCIO &amp; AIOHTTP</div>
+      <div class="tk-pill"><i></i> REST API / JSON / WEBHOOKS</div>
+      <div class="tk-pill"><i></i> REQUESTS &amp; AUTOMATION</div>
+      <div class="tk-pill"><i></i> HTML5 / CSS3 / JS</div>
+      <div class="tk-pill"><i></i> ANDROID APPS</div>
+      <div class="tk-pill"><i></i> ALL PAYMENT METHODS</div>
+      <!-- duplicate -->
+      <div class="tk-pill"><i></i> PYTHON 3.12 CORE</div>
+      <div class="tk-pill"><i></i> TELETHON / PYTELEGRAMBOTAPI</div>
+      <div class="tk-pill"><i></i> FASTAPI &amp; FLASK</div>
+      <div class="tk-pill"><i></i> ASYNCIO &amp; AIOHTTP</div>
+      <div class="tk-pill"><i></i> REST API / JSON / WEBHOOKS</div>
+      <div class="tk-pill"><i></i> REQUESTS &amp; AUTOMATION</div>
+      <div class="tk-pill"><i></i> HTML5 / CSS3 / JS</div>
+      <div class="tk-pill"><i></i> ANDROID APPS</div>
+      <div class="tk-pill"><i></i> ALL PAYMENT METHODS</div>
     </div>
   </div>
 
-  <!-- ================= IDENTITY BENTO ================= -->
-  <section class="section" id="identity">
+  <!-- ================= PYTHON, LIBRARIES & API ENGINEERING ================= -->
+  <section class="section" id="python-api">
     <div class="container">
       <div class="sec-header reveal">
-        <span class="sec-eyebrow">DEVELOPER // IDENTITY</span>
-        <h2 class="sec-title">التعريف الشخصي والبيئة البرمجية</h2>
-        <p class="sec-sub">نظرة سريعة على التخصص، التقنيات الأساسية، والمعايير التي يُبنى بها كل مشروع.</p>
+        <span class="sec-eyebrow">PYTHON // LIBRARIES // APIs</span>
+        <h2 class="sec-title">قوة Python ومكاتبها وهندسة الـ APIs</h2>
+        <p class="sec-sub">متوفر برمجة متكاملة بأحدث مكاتب بايثون الاحترافية وبناء وتوصيل الـ APIs بأعلى سرعة واستقرار.</p>
       </div>
 
-      <div class="bento">
-        <div class="lux-card b-identity reveal">
-          <div class="id-head">
-            <div class="id-badge"><div class="id-badge-in">AK</div></div>
-            <div class="id-meta">
-              <h3>AKIRA — مطور أنظمة وبرمجيات</h3>
-              <span>https://t.me/Eng_garbia</span>
-            </div>
-          </div>
-
-          <p class="id-bio">
-            تخصص عملي في برمجة وتطوير <strong>بوتات تليجرام</strong> المتكاملة، بناء <strong>مواقع الويب</strong> الحديثة، تطوير <strong>تطبيقات الأندرويد</strong>، وإنشاء وتوصيل <strong>الـ APIs</strong> لربط أي موقع أو نظام بخدمات خارجية بسرعة وثبات عالي. التركيز دائماً على واجهة فخمة وكود عملي قابل للتطوير.
-          </p>
-
-          <div class="id-grid-stats">
-            <div class="id-stat">
-              <strong>Python + HTML</strong>
-              <small>اللغات الأساسية</small>
-            </div>
-            <div class="id-stat">
-              <strong>100% Custom</strong>
-              <small>بناء مخصص بالكامل</small>
-            </div>
-            <div class="id-stat">
-              <strong>Direct Dev</strong>
-              <small>تواصل مباشر @Eng_garbia</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="lux-card b-python reveal">
+      <div class="py-grid">
+        <div class="lux-card py-card reveal">
           <div>
-            <span class="py-star">★ اللغة البرمجية المفضلة</span>
-            <h3 style="font-size:1.58rem; font-weight:700; margin:14px 0 10px;">Python Architecture</h3>
-            <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.8;">
-              بايثون هي المحرك الرئيسي في كل المشاريع الخلفية — بناء بوتات تليجرام عالية الاستجابة، سيرفرات APIs سريعة، سكريبتات أتمتة، وربط الأنظمة ببعضها بدقة واستقرار.
-            </p>
+            <div class="py-card-top">
+              <span class="py-badge">★ FAVORITE CORE</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-3);">v3.12+</span>
+            </div>
+            <h3>مكاتب بايثون للبوتات والأتمتة</h3>
+            <p>برمجة بوتات تليجرام غير متزامنة (Async) تتحمل آلاف المستخدمين مع معالجة صور، قواعد بيانات، وتحميل ومعالجة ملفات بسرعة فائقة.</p>
           </div>
-          <div class="py-chips">
-            <span class="py-chip">Python 3</span>
-            <span class="py-chip">PyTelegramBotAPI</span>
-            <span class="py-chip">Telethon</span>
-            <span class="py-chip">FastAPI</span>
-            <span class="py-chip">Flask</span>
-            <span class="py-chip">Asyncio</span>
-            <span class="py-chip">REST APIs</span>
+          <div class="lib-tags">
+            <span class="lib-tag hot">pyTelegramBotAPI</span>
+            <span class="lib-tag hot">Telethon</span>
+            <span class="lib-tag">Asyncio</span>
+            <span class="lib-tag">Pillow</span>
+            <span class="lib-tag">yt-dlp</span>
+            <span class="lib-tag">SQLite3</span>
+            <span class="lib-tag">PySocks</span>
           </div>
         </div>
 
-        <div class="lux-card b-metric reveal">
-          <div class="metric-ico">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div class="lux-card py-card reveal">
+          <div>
+            <div class="py-card-top">
+              <span class="py-badge">API ARCHITECTURE</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--emerald);">200 OK</span>
+            </div>
+            <h3>برمجة وتوصيل الـ APIs والـ Webhooks</h3>
+            <p>سواء عايز توصل موقعك أو بوتك بـ API خارجي (دفع، خدمات، أرقام، بيانات) أو تبني REST API خاص بيك بتوثيق كامل وحماية Token/Auth.</p>
           </div>
-          <h4>أداء فائق واستقرار</h4>
-          <p>معمارية نظيفة مصممة لتحمّل الضغط والعمل المستمر بدون بطء أو توقف مفاجئ.</p>
+          <div class="lib-tags">
+            <span class="lib-tag hot">FastAPI</span>
+            <span class="lib-tag hot">Flask</span>
+            <span class="lib-tag">aiohttp</span>
+            <span class="lib-tag">Requests</span>
+            <span class="lib-tag">JSON / REST</span>
+            <span class="lib-tag">Webhooks</span>
+            <span class="lib-tag">JWT Auth</span>
+          </div>
         </div>
 
-        <div class="lux-card b-metric reveal">
-          <div class="metric-ico">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <div class="lux-card py-card reveal">
+          <div>
+            <div class="py-card-top">
+              <span class="py-badge">WEB &amp; ANDROID</span>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-2);">100% UI</span>
+            </div>
+            <h3>واجهات HTML وتطبيقات أندرويد</h3>
+            <p>تصميم مواقع ويب فخمة تفتح طبيعي على الموبايل والكمبيوتر، وتطوير تطبيقات أندرويد خفيفة مربوطة بلوحات تحكم وسيرفرات بايثون.</p>
           </div>
-          <h4>تكامل وربط APIs مفتوح</h4>
-          <p>توصيل موقعك أو بوتك بأي API خارجي أو بناء Endpoint خاص بيك بمرونة كاملة.</p>
+          <div class="lib-tags">
+            <span class="lib-tag hot">HTML5 / CSS3</span>
+            <span class="lib-tag hot">JavaScript</span>
+            <span class="lib-tag">WebApp UI</span>
+            <span class="lib-tag">Android Apps</span>
+            <span class="lib-tag">Admin Panels</span>
+            <span class="lib-tag">Responsive</span>
+          </div>
         </div>
+      </div>
 
-        <div class="lux-card b-metric reveal">
-          <div class="metric-ico">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h4>مرونة كاملة حسب فكرتك</h4>
-          <p>بدون باقات جامدة أو أسعار ثابتة — كل مشروع يتم الاتفاق عليه بدقة حسب تفاصيله.</p>
+      <!-- Live API Endpoints Showcase -->
+      <div class="lux-card api-endpoints-box reveal">
+        <div class="ep-item">
+          <span class="ep-method ep-post">POST</span>
+          <span class="ep-path">/api/v2/bot/deploy</span>
+          <span class="ep-note">Python Async Telegram Engine</span>
+        </div>
+        <div class="ep-item">
+          <span class="ep-method ep-get">GET</span>
+          <span class="ep-path">/api/v2/site/connect</span>
+          <span class="ep-note">External API Bridge &amp; Sync</span>
+        </div>
+        <div class="ep-item">
+          <span class="ep-method ep-ws">WSS</span>
+          <span class="ep-path">/stream/webhooks/live</span>
+          <span class="ep-note">Real-Time Event Automation</span>
+        </div>
+        <div class="ep-item">
+          <span class="ep-method ep-post">POST</span>
+          <span class="ep-path">/api/v2/app/android</span>
+          <span class="ep-note">Mobile App + Admin Backend</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= SERVICES ================= -->
+  <!-- ================= SERVICES (DYNAMICALLY MANAGED BY ADMIN) ================= -->
   <section class="section" id="services">
     <div class="container">
       <div class="sec-header reveal">
-        <span class="sec-eyebrow">SOLUTIONS // AVAILABLE</span>
+        <span class="sec-eyebrow">AVAILABLE // SERVICES</span>
         <h2 class="sec-title">الخدمات البرمجية المتوفرة</h2>
-        <p class="sec-sub">اختر المجال المطلوب لبدء تجهيز رسالة مشروعك وإرسالها مباشرة للمطور.</p>
+        <p class="sec-sub">متوفر برمجة وتنفيذ جميع الخدمات التالية بكود نظيف ومخصص — اختر خدمتك وابدأ فوراً.</p>
       </div>
 
-      <div class="srv-grid">
-        <!-- 01 Telegram Bots -->
-        <div class="lux-card srv-item reveal">
-          <div>
-            <div class="srv-head">
-              <div class="srv-icon-box">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14M21 5 9 14m0 0v5l3.25-3.25"/></svg>
-              </div>
-              <div class="srv-right-meta">
-                <span class="srv-num">01</span>
-                <span class="srv-avail">● متوفر للطلب</span>
-              </div>
-            </div>
-            <h3>برمجة وتطوير بوتات تليجرام</h3>
-            <p>تطوير بوتات تليجرام احترافية وسريعة بلغة Python تلبي مختلف الأفكار التجارية والخدمية والإدارية.</p>
-            <ul class="srv-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> بوتات متاجر، بيع خدمات أوتوماتيكي، واشتراكات</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> لوحات تحكم أدمن متكاملة وإحصائيات فورية</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> حماية وإدارة القنوات والمجموعات بذكاء</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ربط البوت بـ WebApp ومواقع و APIs خارجية</li>
-            </ul>
-          </div>
-          <div class="srv-bottom">
-            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
-            <button type="button" class="srv-trigger" data-pick="بوت تليجرام">اطلب هذه الخدمة ←</button>
-          </div>
-        </div>
-
-        <!-- 02 Websites -->
-        <div class="lux-card srv-item reveal">
-          <div>
-            <div class="srv-head">
-              <div class="srv-icon-box">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
-              </div>
-              <div class="srv-right-meta">
-                <span class="srv-num">02</span>
-                <span class="srv-avail">● متوفر للطلب</span>
-              </div>
-            </div>
-            <h3>تصميم وبرمجة مواقع الويب</h3>
-            <p>واجهات ويب فخمة، سريعة، ومتجاوبة مع كل الشاشات باستخدام HTML وتقنيات الويب الحديثة مع باك إند Python.</p>
-            <ul class="srv-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> مواقع تعريفية فخمة (Portfolios) وصفحات براندات</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> صفحات هبوط (Landing Pages) بتصميم عصري جذاب</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> لوحات تحكم ويب مربوطة بالبوتات أو قواعد البيانات</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تجربة استخدام سلسة على الموبايل والكمبيوتر</li>
-            </ul>
-          </div>
-          <div class="srv-bottom">
-            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
-            <button type="button" class="srv-trigger" data-pick="موقع ويب">اطلب هذه الخدمة ←</button>
-          </div>
-        </div>
-
-        <!-- 03 Android Apps -->
-        <div class="lux-card srv-item reveal">
-          <div>
-            <div class="srv-head">
-              <div class="srv-icon-box">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              </div>
-              <div class="srv-right-meta">
-                <span class="srv-num">03</span>
-                <span class="srv-avail">● متوفر للطلب</span>
-              </div>
-            </div>
-            <h3>تطوير تطبيقات الأندرويد</h3>
-            <p>تطبيقات أندرويد خفيفة وسريعة بواجهات حديثة وتجربة مستخدم سلسة، مرتبطة بخدماتك أونلاين.</p>
-            <ul class="srv-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تطبيقات خدمات وأدوات بواجهات احترافية أنيقة</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تحويل مواقع الويب أو البوتات لتطبيق أندرويد متكامل</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> دعم الوضع الليلي والنهاري وتخصيص الألوان</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ربط التطبيق بسيرفر ولوحة إدارة للمحتوى</li>
-            </ul>
-          </div>
-          <div class="srv-bottom">
-            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
-            <button type="button" class="srv-trigger" data-pick="تطبيق أندرويد">اطلب هذه الخدمة ←</button>
-          </div>
-        </div>
-
-        <!-- 04 APIs -->
-        <div class="lux-card srv-item reveal">
-          <div>
-            <div class="srv-head">
-              <div class="srv-icon-box">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              </div>
-              <div class="srv-right-meta">
-                <span class="srv-num">04</span>
-                <span class="srv-avail">● متوفر للطلب</span>
-              </div>
-            </div>
-            <h3>برمجة وتوصيل الـ APIs</h3>
-            <p>ربط موقعك أو تطبيقك أو بوتك بأي API خارجي، أو بناء REST API خاص بيك من الصفر لأتمتة عملياتك.</p>
-            <ul class="srv-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> توصيل المواقع والمتاجر بـ APIs خارجية وبوابات خدمات</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> بناء REST APIs سريعة وآمنة باستخدام Python</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> إعداد Webhooks وأتمتة الطلبات والبيانات لحظياً</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تكامل سلس مع أي مشروع قائم لديك</li>
-            </ul>
-          </div>
-          <div class="srv-bottom">
-            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
-            <button type="button" class="srv-trigger" data-pick="برمجة أو ربط API">اطلب هذه الخدمة ←</button>
-          </div>
-        </div>
-      </div>
+      <div class="srv-grid" id="servicesMount"></div>
     </div>
   </section>
 
@@ -1924,30 +1073,62 @@
   <section class="section" id="builder">
     <div class="container">
       <div class="sec-header reveal">
-        <span class="sec-eyebrow">LAUNCH // YOUR IDEA</span>
-        <h2 class="sec-title">حابب تبني حاجة؟ جهّز رسالتك للمطور</h2>
-        <p class="sec-sub">حدّد المطلوب في ثواني وشوف رسالتك جاهزة في معاينة تليجرام — وبضغطة زر تتبعت مباشرة لـ @Eng_garbia.</p>
+        <span class="sec-eyebrow">BUILD // ORDER NOW</span>
+        <h2 class="sec-title">حابب تعمل بوت أو موقع؟ ابعت تفاصيل مشروعك</h2>
+        <p class="sec-sub">اكتب كل اللي في بالك بوضوح، ورسالتك هتتجهز وتتبعت للمطور على تليجرام على الفور.</p>
+      </div>
+
+      <!-- Order Guide + All Payment Methods -->
+      <div class="lux-card order-brief-card reveal">
+        <div class="brief-top">
+          <div class="brief-title-box">
+            <h3>قبل ما تبعت للمطور — جهّز تفاصيل فكرتك</h3>
+            <p>كل ما توضح تفاصيل مشروعك أكتر، نقدر ننفذلك المطلوب بالظبط وبأعلى جودة وأسرع وقت.</p>
+          </div>
+          <div class="pay-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>متوفر جميع أنواع طرق الدفع</span>
+          </div>
+        </div>
+
+        <div class="guide-steps">
+          <div class="g-step">
+            <span class="g-num">1</span>
+            <div>
+              <h4>وصف فكرة المشروع</h4>
+              <p>قولي الموقع لإيه أو البوت لإيه بالظبط، وإزاي حابب المستخدم يتعامل معاه.</p>
+            </div>
+          </div>
+          <div class="g-step">
+            <span class="g-num">2</span>
+            <div>
+              <h4>كل المميزات اللي عايزها</h4>
+              <p>اكتب كل المميزات والأقسام أو الـ APIs اللي محتاجها تكون موجودة في مشروعك.</p>
+            </div>
+          </div>
+          <div class="g-step">
+            <span class="g-num">3</span>
+            <div>
+              <h4>ابعت كل حاجة تعوزها</h4>
+              <p>اضغط إرسال ورسالتك هتتبعت فوراً للمطور على تليجرام <strong class="tg-handle-txt">@Eng_garbia</strong> للاتفاق والبدء.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="builder-grid">
         <div class="lux-card config-card reveal">
           <div class="cfg-group">
-            <div class="cfg-title"><span class="cfg-step">1</span> نوع المشروع المطلوب</div>
-            <div class="chip-group" id="typeChips">
-              <button type="button" class="opt-chip selected" data-val="بوت تليجرام">بوت تليجرام</button>
-              <button type="button" class="opt-chip" data-val="موقع ويب">موقع ويب</button>
-              <button type="button" class="opt-chip" data-val="تطبيق أندرويد">تطبيق أندرويد</button>
-              <button type="button" class="opt-chip" data-val="برمجة أو ربط API">برمجة أو ربط API</button>
-              <button type="button" class="opt-chip" data-val="نظام برمجي مخصص">نظام مخصص</button>
-            </div>
+            <div class="cfg-title"><span class="cfg-step">1</span> اختار نوع مشروعك</div>
+            <div class="chip-group" id="typeChips"></div>
           </div>
 
           <div class="cfg-group">
-            <div class="cfg-title"><span class="cfg-step">2</span> مميزات وإضافات (اختياري)</div>
+            <div class="cfg-title"><span class="cfg-step">2</span> المميزات الأساسية المطلوبة (اختياري)</div>
             <div class="chip-group" id="featChips">
               <button type="button" class="opt-chip" data-feat="لوحة تحكم أدمن">لوحة تحكم أدمن</button>
               <button type="button" class="opt-chip" data-feat="ربط API خارجي">ربط API خارجي</button>
-              <button type="button" class="opt-chip" data-feat="واجهة فخمة ومتجاوبة">واجهة فخمة</button>
+              <button type="button" class="opt-chip" data-feat="واجهة فخمة للموبايل والكمبيوتر">واجهة فخمة</button>
               <button type="button" class="opt-chip" data-feat="قاعدة بيانات">قاعدة بيانات</button>
               <button type="button" class="opt-chip" data-feat="أتمتة وسرعة عالية">أتمتة كاملة</button>
               <button type="button" class="opt-chip" data-feat="رفع وتشغيل على سيرفر">رفع وتشغيل</button>
@@ -1955,9 +1136,10 @@
           </div>
 
           <div class="cfg-group">
-            <div class="cfg-title"><span class="cfg-step">3</span> تفاصيل فكرتك</div>
+            <div class="cfg-title"><span class="cfg-step">3</span> وصف فكرة الموقع أو البوت وكل التفاصيل اللي عايزها</div>
+            <p class="inp-hint">اكتب هنا وصف الفكرة (موقع لإيه أو بوت لإيه؟)، كل المميزات اللي محتاجها، وأي ملاحظات أو تفاصيل حابب تبلغها للمطور:</p>
             <input type="text" class="inp" id="senderName" placeholder="اسمك أو لقبك (اختياري)" />
-            <textarea class="inp" id="ideaText" placeholder="اشرح فكرتك أو اللي حابب تعمله باختصار..."></textarea>
+            <textarea class="inp" id="ideaText" placeholder="مثال: محتاج موقع أو بوت لـ ... وعايز يكون فيه المميزات دي: 1- ... 2- ... 3- ..."></textarea>
           </div>
         </div>
 
@@ -1971,14 +1153,14 @@
                   <span>AKIRA</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2l2.4 2.4 3.4-.3.9 3.3 3 1.7-1.1 3.2 1.1 3.2-3 1.7-.9 3.3-3.4-.3L12 22l-2.4-2.4-3.4.3-.9-3.3-3-1.7 1.1-3.2-1.1-3.2 3-1.7.9-3.3 3.4.3L12 2zm-1.1 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
                 </div>
-                <span class="tg-sub">@Eng_garbia • متصل الآن</span>
+                <span class="tg-sub"><span class="tg-handle-txt">@Eng_garbia</span> • متصل الآن</span>
               </div>
             </div>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
           </div>
 
           <div class="tg-chat-area">
-            <span class="tg-date-pill">معاينة رسالتك المباشرة</span>
+            <span class="tg-date-pill">معاينة رسالتك الجاهزة للإرسال</span>
             <div class="tg-msg-out">
               <div id="liveTgText"></div>
               <div class="tg-msg-meta">
@@ -1991,9 +1173,10 @@
           <div class="tg-footer-bar">
             <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-primary" id="launchTgLink">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-              إرسال الرسالة على تليجرام الآن
+              تواصل مع المطور وابعت رسالتك فوراً
             </a>
             <button type="button" class="btn btn-glass" id="copyMsgBtn">نسخ نص الرسالة</button>
+            <span class="instant-note">رسالتك بتتبعت فوراً على تليجرام • متوفر جميع طرق الدفع</span>
           </div>
         </div>
       </div>
@@ -2006,21 +1189,22 @@
       <div class="sec-header reveal">
         <span class="sec-eyebrow">CLI // SANDBOX</span>
         <h2 class="sec-title">كونسول المطور التفاعلي</h2>
-        <p class="sec-sub">استعرض بيانات المطور والخدمات بأسلوب الأوامر البرمجية.</p>
+        <p class="sec-sub">استعرض بيانات المطور، مكاتب بايثون، الـ APIs، أو اكتب <code style="color:var(--accent-2); font-family:var(--font-mono);">admin</code> لفتح لوحة التحكم.</p>
       </div>
 
       <div class="lux-card cli-box reveal">
         <div class="cli-top">
           <div class="win-lights"><i></i><i></i><i></i></div>
           <span>akira@cloud:~/dev-shell</span>
-          <span>zsh • Python 3.12</span>
+          <span>Python 3.12</span>
         </div>
 
         <div class="cli-quick">
           <button class="cli-btn" data-c="whoami">whoami</button>
+          <button class="cli-btn" data-c="python">python</button>
           <button class="cli-btn" data-c="services">services</button>
-          <button class="cli-btn" data-c="stack">stack</button>
-          <button class="cli-btn" data-c="contact">contact</button>
+          <button class="cli-btn" data-c="payment">payment</button>
+          <button class="cli-btn" data-c="admin">admin</button>
           <button class="cli-btn" data-c="clear">clear</button>
         </div>
 
@@ -2032,7 +1216,7 @@
 
         <form class="cli-form" id="cliForm">
           <span class="cli-prompt">akira@cloud:~$</span>
-          <input type="text" class="cli-input" id="cliInput" placeholder="Type command (help, whoami, services, contact)..." autocomplete="off" />
+          <input type="text" class="cli-input" id="cliInput" placeholder="Type command (help, python, services, payment, admin)..." autocomplete="off" />
         </form>
       </div>
     </div>
@@ -2042,43 +1226,828 @@
   <footer>
     <div class="container foot-inner">
       <div class="foot-logo">AKIRA</div>
-      <div>Python &amp; HTML Developer • Bots • Web • Android • APIs</div>
-      <div style="display:flex; align-items:center; gap:12px;">
-        <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" style="color:var(--accent-2); font-family:var(--font-mono); font-weight:600;">@Eng_garbia</a>
+      <div>Python &amp; Libraries • APIs • Bots • Web • Android • جميع طرق الدفع</div>
+      <div class="foot-tools">
+        <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="tg-dynamic-link" style="color:var(--accent-2); font-family:var(--font-mono); font-weight:600;"><span class="tg-handle-txt">@Eng_garbia</span></a>
         <button type="button" id="copyHandleBtn" style="background:rgba(255,255,255,0.04); border:1px solid var(--border); color:#cbd5e1; padding:5px 12px; border-radius:999px; cursor:pointer; font-family:var(--font-ar); font-size:0.78rem;">نسخ اليوزر</button>
+        <button type="button" id="footerAdminBtn" style="background:rgba(var(--rgb-1),0.14); border:1px solid rgba(var(--rgb-2),0.3); color:#fff; padding:5px 12px; border-radius:999px; cursor:pointer; font-family:var(--font-ar); font-size:0.78rem;">🔒 لوحة الأدمن</button>
       </div>
     </div>
   </footer>
 
   <!-- Floating Telegram Action -->
-  <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="fab-tg" aria-label="تواصل على تليجرام">
+  <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="fab-tg tg-dynamic-link" aria-label="تواصل على تليجرام">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-    <span>@Eng_garbia</span>
+    <span class="tg-handle-txt">@Eng_garbia</span>
   </a>
 
-  <!-- Toast -->
-  <div class="toast" id="toast">تم النسخ بنجاح!</div>
+  <!-- ================= ADMIN PANEL MODAL ================= -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="admin-modal">
+      <div class="admin-head">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          لوحة تحكم المطور — AKIRA ADMIN
+        </h3>
+        <button class="admin-close" id="closeAdminBtn" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="admin-body">
+        <!-- Login View -->
+        <div id="adminLoginView" class="login-box">
+          <h4>تسجيل دخول الأدمن</h4>
+          <p>أدخل اسم المستخدم وكلمة المرور الخاصة بك للتحكم الكامل في الموقع.</p>
+          <form id="adminLoginForm">
+            <input type="text" class="inp" id="admUserIn" placeholder="اسم المستخدم (Username)" autocomplete="username" required />
+            <input type="password" class="inp" id="admPassIn" placeholder="كلمة المرور (Password)" autocomplete="current-password" required />
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">دخول للوحة التحكم</button>
+          </form>
+          <div class="login-err" id="loginErr"></div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="adminDashView" style="display:none;">
+          <div class="a-stats">
+            <div class="a-stat"><strong id="stTotalSrv">0</strong><small>إجمالي الخدمات</small></div>
+            <div class="a-stat"><strong id="stOpenSrv">0</strong><small>خدمات مفتوحة</small></div>
+            <div class="a-stat"><strong id="stVisits">0</strong><small>زيارات المتصفح</small></div>
+            <div class="a-stat"><strong id="stNotifState">مقفول</strong><small>إشعارات الموقع</small></div>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="a-tab active" data-ap="services">📦 إدارة الخدمات</button>
+            <button class="a-tab" data-ap="broadcast">📢 إذاعة وإشعارات</button>
+            <button class="a-tab" data-ap="settings">⚙️ إعدادات وحماية</button>
+            <button class="a-tab" data-ap="logs">📊 السجل والتصدير</button>
+          </div>
+
+          <!-- Tab 1: Manage & Add Services -->
+          <div class="a-panel active" id="ap-services">
+            <div class="a-section-card">
+              <h4>قفل / فتح أو حذف الخدمات الحالية</h4>
+              <div id="adminServicesList"></div>
+            </div>
+
+            <div class="a-section-card">
+              <h4>➕ إضافة خدمة جديدة للموقع</h4>
+              <div class="a-row-2">
+                <input type="text" class="inp" id="newSrvTitle" placeholder="اسم الخدمة (مثال: برمجة سكريبتات بايثون)" />
+                <input type="text" class="inp" id="newSrvIcon" placeholder="أيقونة أو إيموجي (مثال: ⚡ أو 🤖)" value="⚡" />
+              </div>
+              <input type="text" class="inp" id="newSrvDesc" placeholder="وصف مختصر للخدمة..." />
+              <textarea class="inp" id="newSrvPoints" style="min-height:80px; margin-top:10px;" placeholder="اكتب كل ميزة في سطر جديد (مثال: سرعة عالية&#10;كود نظيف&#10;دعم فني)"></textarea>
+              <button type="button" class="btn btn-primary btn-sm" id="addSrvBtn" style="margin-top:12px;">إضافة الخدمة للموقع</button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Broadcast & Push Notifications -->
+          <div class="a-panel" id="ap-broadcast">
+            <div class="a-section-card">
+              <h4>📢 إرسال إشعار فوري وإذاعة شريطية في الموقع</h4>
+              <p style="font-size:0.83rem; color:var(--text-2); margin-bottom:12px;">يظهر الإعلان كشريط إذاعة متحرك أعلى الموقع + يرسل إشعار نظام فوري لكل من فعّل إشعارات الموقع.</p>
+              <div class="a-row-2">
+                <input type="text" class="inp" id="bcTitle" placeholder="عنوان الإشعار (مثال: عرض خاص من AKIRA 🔥)" />
+                <select class="inp" id="bcStyle">
+                  <option value="info">لون أزرق / افتراضي</option>
+                  <option value="success">لون أخضر (تأكيد / عرض)</option>
+                  <option value="alert">لون أحمر / تنبيه عاجل</option>
+                </select>
+              </div>
+              <textarea class="inp" id="bcMsg" style="min-height:80px;" placeholder="نص الإذاعة أو الإشعار اللي هيظهر للناس في الموقع..."></textarea>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                <button type="button" class="btn btn-primary btn-sm" id="sendBroadcastBtn">🚀 نشر الإذاعة وإرسال الإشعار</button>
+                <button type="button" class="btn btn-danger btn-sm" id="clearBroadcastBtn">إيقاف شريط الإذاعة</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Site Settings & Security -->
+          <div class="a-panel" id="ap-settings">
+            <div class="a-section-card">
+              <h4>حالة العمل ووضع الصيانة</h4>
+              <div class="a-srv-row">
+                <div class="a-srv-info">
+                  <strong>حالة استقبال المشاريع</strong>
+                  <small>تغيير شارة الهيرو بين (متاح الآن) أو (مشغول حالياً)</small>
+                </div>
+                <button type="button" class="switch-btn on" id="toggleWorkStatusBtn">متاح الآن</button>
+              </div>
+              <div class="a-srv-row">
+                <div class="a-srv-info">
+                  <strong>وضع الصيانة (Maintenance Mode)</strong>
+                  <small>إغلاق الموقع مؤقتاً وعرض رسالة التحديث وزر تليجرام</small>
+                </div>
+                <button type="button" class="switch-btn off" id="toggleMaintBtn">مقفول</button>
+              </div>
+              <input type="text" class="inp" id="maintMsgInput" placeholder="رسالة وضع الصيانة..." style="margin-top:8px;" />
+            </div>
+
+            <div class="a-section-card">
+              <h4>إعدادات الحساب والتواصل</h4>
+              <div class="a-row-2">
+                <input type="text" class="inp" id="cfgTgUser" placeholder="يوزر تليجرام بدون @ (مثال: Eng_garbia)" />
+                <select class="inp" id="cfgDefaultTheme">
+                  <option value="midnight">الثيم الافتراضي: أزرق ليلي</option>
+                  <option value="obsidian-gold">الثيم الافتراضي: أسود وذهبي</option>
+                  <option value="cyber-emerald">الثيم الافتراضي: زمردي</option>
+                </select>
+              </div>
+              <div class="a-row-2">
+                <input type="text" class="inp" id="cfgNewAdminUser" placeholder="يوزر الأدمن الجديد (اتركه فارغاً بدون تغيير)" />
+                <input type="password" class="inp" id="cfgNewAdminPass" placeholder="باسورد الأدمن الجديد (اتركه فارغاً بدون تغيير)" />
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+                <button type="button" class="btn btn-primary btn-sm" id="saveSettingsBtn">حفظ الإعدادات</button>
+                <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn">تسجيل خروج</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Logs & Permanent Export for GitHub Pages -->
+          <div class="a-panel" id="ap-logs">
+            <div class="a-section-card">
+              <h4>سجل نشاط الأدمن</h4>
+              <div class="a-log-list" id="adminLogList"></div>
+            </div>
+
+            <div class="export-banner">
+              <div>
+                <strong style="display:block; margin-bottom:4px; color:#fff;">💾 حفظ ونشر التعديلات لكل الزوار (GitHub Pages)</strong>
+                <p>لأن الموقع مرفوع كملف واحد بدون سيرفر خارجي، اضغط هنا لتحميل نسخة <code>index.html</code> محدّثة فيها كل تعديلاتك (الخدمات المقفولة/المضافة، الإذاعة، الباسورد) وارفعها على GitHub عشان تسمّع عند كل الزوار فوراً.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="exportHtmlBtn">⬇️ تحميل index.html محدّث</button>
+                <button type="button" class="btn btn-glass btn-sm" id="resetDefaultBtn">استعادة الافتراضي</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم بنجاح!</div>
 
   <script>
-    // 1. Smooth Preloader Exit
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('preloader').classList.add('done');
-      }, 650);
+    // =========================================================================
+    // AKIRA DEFAULT CONFIG (Auto-updated when you click Export index.html!)
+    // =========================================================================
+    /*__AKIRA_CONFIG_START__*/
+    const DEFAULT_CONFIG = {
+      adminUser: "AKIRA",
+      adminPass: "akira2026",
+      telegram: "Eng_garbia",
+      defaultTheme: "midnight",
+      workAvailable: true,
+      maintenance: false,
+      maintMessage: "جاري إضافة تطويرات ومميزات جديدة حالياً، تقدر تتواصل مع المطور مباشرة على تليجرام.",
+      broadcast: {
+        active: false,
+        title: "",
+        text: "",
+        style: "info",
+        id: 0
+      },
+      services: [
+        {
+          id: "tg-bots",
+          title: "برمجة وتطوير بوتات تليجرام",
+          shortName: "بوت تليجرام",
+          icon: "🤖",
+          desc: "تطوير بوتات تليجرام احترافية وسريعة بلغة Python ومكاتبها (Telethon / pyTelegramBotAPI) تلبي مختلف الأفكار التجارية والخدمية.",
+          points: [
+            "بوتات متاجر، بيع خدمات أوتوماتيكي، واشتراكات",
+            "لوحات تحكم أدمن متكاملة وإحصائيات فورية داخل البوت",
+            "حماية وإدارة القنوات والمجموعات بذكاء",
+            "ربط البوت بـ WebApp ومواقع و APIs خارجية"
+          ],
+          enabled: true
+        },
+        {
+          id: "websites",
+          title: "تصميم وبرمجة مواقع الويب",
+          shortName: "موقع ويب",
+          icon: "🌐",
+          desc: "واجهات ويب فخمة، سريعة، وتشتغل بشكل طبيعي ومثالي على الموبايل والكمبيوتر باستخدام HTML و Python.",
+          points: [
+            "مواقع تعريفية فخمة (Portfolios) وصفحات براندات",
+            "صفحات هبوط (Landing Pages) بتصميم عصري جذاب",
+            "لوحات تحكم ويب مربوطة بالبوتات أو قواعد البيانات",
+            "توافق طبيعي 100% مع كل شاشات الموبايل والكمبيوتر"
+          ],
+          enabled: true
+        },
+        {
+          id: "android",
+          title: "تطوير تطبيقات الأندرويد",
+          shortName: "تطبيق أندرويد",
+          icon: "📱",
+          desc: "تطبيقات أندرويد خفيفة وسريعة بواجهات حديثة وتجربة مستخدم سلسة، مرتبطة بخدماتك أونلاين.",
+          points: [
+            "تطبيقات خدمات وأدوات بواجهات احترافية أنيقة",
+            "تحويل مواقع الويب أو البوتات لتطبيق أندرويد متكامل",
+            "دعم الوضع الليلي والنهاري وتخصيص الألوان",
+            "ربط التطبيق بسيرفر ولوحة إدارة للمحتوى"
+          ],
+          enabled: true
+        },
+        {
+          id: "apis",
+          title: "برمجة وتوصيل الـ APIs والأتمتة",
+          shortName: "برمجة أو ربط API",
+          icon: "🔌",
+          desc: "ربط موقعك أو تطبيقك أو بوتك بأي API خارجي، أو بناء REST API خاص بيك من الصفر بلغة Python لأتمتة عملياتك.",
+          points: [
+            "توصيل المواقع والمتاجر بـ APIs خارجية وبوابات خدمات",
+            "بناء REST APIs سريعة وآمنة باستخدام FastAPI و Flask",
+            "إعداد Webhooks وأتمتة الطلبات والبيانات لحظياً",
+            "تكامل سلس مع أي مشروع قائم لديك"
+          ],
+          enabled: true
+        }
+      ]
+    };
+    /*__AKIRA_CONFIG_END__*/
+
+    const STORAGE_KEY = "akira_site_state_v5";
+    const LOGS_KEY = "akira_admin_logs_v5";
+    const VISITS_KEY = "akira_visits_v5";
+
+    function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return Object.assign(cloneObj(DEFAULT_CONFIG), parsed);
+        }
+      } catch {}
+      return cloneObj(DEFAULT_CONFIG);
+    }
+
+    let state = loadState();
+    let adminAuthed = false;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function addLog(msg) {
+      const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]"); } catch {}
+      logs.unshift(`[${time}] ${msg}`);
+      logs = logs.slice(0, 30);
+      try { localStorage.setItem(LOGS_KEY, JSON.stringify(logs)); } catch {}
+      renderLogs();
+    }
+
+    // Track visits locally
+    let visits = parseInt(localStorage.getItem(VISITS_KEY) || "0", 10) + 1;
+    localStorage.setItem(VISITS_KEY, String(visits));
+
+    // =========================================================================
+    // TOAST & NOTIFICATIONS SYSTEM
+    // =========================================================================
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function notify(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
+
+    const notifBellBtn = document.getElementById('notifBellBtn');
+    const heroNotifBtn = document.getElementById('heroNotifBtn');
+    const notifDot = document.getElementById('notifDot');
+
+    function updateNotifUI() {
+      const supported = 'Notification' in window;
+      const granted = supported && Notification.permission === 'granted';
+      notifBellBtn.classList.toggle('notif-on', granted);
+      notifDot.style.display = granted ? 'none' : 'block';
+      heroNotifBtn.textContent = granted ? '🔔 إشعارات الموقع مفعّلة ✔' : '🔔 تفعيل إشعارات الموقع';
+      const stEl = document.getElementById('stNotifState');
+      if (stEl) stEl.textContent = granted ? 'مفعّل ✔' : 'غير مفعّل';
+    }
+
+    async function requestSiteNotifications() {
+      if (!('Notification' in window)) {
+        notify('متصفحك لا يدعم إشعارات النظام، لكن شريط الإذاعة سيعمل داخل الموقع.');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        notify('إشعارات موقع AKIRA مفعّلة بالفعل ✔');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotifUI();
+      if (perm === 'granted') {
+        notify('تم تفعيل إشعارات موقع AKIRA بنجاح! 🔔');
+        try {
+          new Notification('AKIRA Developer', {
+            body: 'تم تفعيل الإشعارات بنجاح! ستصلك أحدث العروض والتحديثات فور نشرها.'
+          });
+        } catch {}
+      } else {
+        notify('تم رفض إذن الإشعارات — يمكنك تفعيله من إعدادات المتصفح.');
+      }
+    }
+
+    notifBellBtn.addEventListener('click', requestSiteNotifications);
+    heroNotifBtn.addEventListener('click', requestSiteNotifications);
+    updateNotifUI();
+
+    function fireBrowserPush(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title || 'إشعار من AKIRA', { body });
+        } catch {}
+      }
+    }
+
+    // =========================================================================
+    // APPLY GLOBAL STATE TO SITE UI
+    // =========================================================================
+    let curType = '';
+    const curFeats = new Set();
+
+    function applyStateToUI() {
+      // Theme
+      document.body.setAttribute('data-theme', state.defaultTheme || 'midnight');
+      document.querySelectorAll('.p-dot').forEach(d => d.classList.toggle('active', d.dataset.t === state.defaultTheme));
+
+      // Telegram handles & links
+      const tg = (state.telegram || 'Eng_garbia').replace(/^@/, '');
+      document.querySelectorAll('.tg-handle-txt').forEach(el => el.textContent = '@' + tg);
+      document.querySelectorAll('.tg-dynamic-link').forEach(a => a.href = `https://t.me/${tg}`);
+      document.getElementById('maintTgLink').href = `https://t.me/${tg}`;
+      document.getElementById('maintTgLink').textContent = `تواصل مع المطور @${tg}`;
+
+      // Work status pill
+      const pulse = document.getElementById('statusPulse');
+      const stTxt = document.getElementById('statusText');
+      if (state.workAvailable) {
+        pulse.classList.remove('busy');
+        stTxt.textContent = 'متوفر برمجة وتنفيذ المشاريع الآن • جميع طرق الدفع متاحة';
+      } else {
+        pulse.classList.add('busy');
+        stTxt.textContent = 'مشغول حالياً ببعض المشاريع • يمكنك حجز دورك عبر تليجرام';
+      }
+
+      // Maintenance overlay
+      const maintOv = document.getElementById('maintOverlay');
+      document.getElementById('maintMsgText').textContent = state.maintMessage;
+      maintOv.classList.toggle('active', Boolean(state.maintenance) && !adminAuthed);
+
+      // Broadcast banner
+      const bcBar = document.getElementById('broadcastBar');
+      const bcTxt = document.getElementById('broadcastText');
+      bcBar.className = 'broadcast-bar';
+      if (state.broadcast && state.broadcast.active && state.broadcast.text) {
+        bcBar.classList.add('active', 'type-' + (state.broadcast.style || 'info'));
+        bcTxt.textContent = (state.broadcast.title ? state.broadcast.title + ' — ' : '') + state.broadcast.text;
+        document.body.classList.add('has-broadcast');
+      } else {
+        document.body.classList.remove('has-broadcast');
+      }
+
+      renderServices();
+      renderBuilderTypes();
+      syncMessage();
+      renderAdminPanel();
+    }
+
+    document.getElementById('broadcastClose').addEventListener('click', () => {
+      document.getElementById('broadcastBar').classList.remove('active');
+      document.body.classList.remove('has-broadcast');
     });
 
-    // 2. Scroll Progress & Header State
+    // =========================================================================
+    // RENDER SERVICES & BUILDER CHIPS
+    // =========================================================================
+    function renderServices() {
+      const mount = document.getElementById('servicesMount');
+      mount.innerHTML = state.services.map((srv, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const pts = (srv.points || []).map(p =>
+          `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ${escapeHtml(p)}</li>`
+        ).join('');
+        return `
+          <div class="lux-card srv-item ${srv.enabled ? '' : 'is-closed'}">
+            <div>
+              <div class="srv-head">
+                <div class="srv-icon-box">${escapeHtml(srv.icon || '⚡')}</div>
+                <div class="srv-right-meta">
+                  <span class="srv-num">${num}</span>
+                  <span class="srv-avail ${srv.enabled ? '' : 'closed'}">${srv.enabled ? '● متوفر للطلب' : '● مغلق مؤقتاً'}</span>
+                </div>
+              </div>
+              <h3>${escapeHtml(srv.title)}</h3>
+              <p>${escapeHtml(srv.desc)}</p>
+              <ul class="srv-list">${pts}</ul>
+            </div>
+            <div class="srv-bottom">
+              <span class="srv-pricing">متوفر جميع طرق الدفع • حسب التفاصيل</span>
+              <button type="button" class="srv-trigger" data-pick="${escapeHtml(srv.shortName || srv.title)}" ${srv.enabled ? '' : 'disabled'}>
+                ${srv.enabled ? 'اطلب هذه الخدمة ←' : 'غير متاحة حالياً'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mount.querySelectorAll('[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curType = btn.dataset.pick;
+          renderBuilderTypes();
+          syncMessage();
+          document.getElementById('builder').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      bindCardSpotlights();
+    }
+
+    function renderBuilderTypes() {
+      const container = document.getElementById('typeChips');
+      const openServices = state.services.filter(s => s.enabled).map(s => s.shortName || s.title);
+      openServices.push('مشروع برمجي مخصص');
+      if (!curType || !openServices.includes(curType)) {
+        curType = openServices[0];
+      }
+      container.innerHTML = openServices.map(name => `
+        <button type="button" class="opt-chip ${name === curType ? 'selected' : ''}" data-val="${escapeHtml(name)}">${escapeHtml(name)}</button>
+      `).join('');
+
+      container.querySelectorAll('.opt-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curType = btn.dataset.val;
+          container.querySelectorAll('.opt-chip').forEach(x => x.classList.toggle('selected', x === btn));
+          syncMessage();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // TELEGRAM MESSAGE BUILDER
+    // =========================================================================
+    const senderName = document.getElementById('senderName');
+    const ideaText = document.getElementById('ideaText');
+    const liveTgText = document.getElementById('liveTgText');
+    const launchTgLink = document.getElementById('launchTgLink');
+    const msgClock = document.getElementById('msgClock');
+
+    function updateClock() {
+      msgClock.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    function syncMessage() {
+      const tg = (state.telegram || 'Eng_garbia').replace(/^@/, '');
+      const name = senderName.value.trim();
+      const idea = ideaText.value.trim();
+      const feats = Array.from(curFeats);
+
+      const parts = [];
+      parts.push(name ? `أهلاً مطور AKIRA، معاك ${name} 👋` : `أهلاً مطور AKIRA 👋`);
+      parts.push(`حابب أعمل مشروع جديد: ${curType || 'مشروع برمجي'}`);
+      if (feats.length) {
+        parts.push(`المميزات اللي محتاجها:\n• ${feats.join('\n• ')}`);
+      }
+      if (idea) {
+        parts.push(`وصف فكرة المشروع وكل التفاصيل:\n${idea}`);
+      } else {
+        parts.push(`حابب أشاركك وصف فكرة المشروع وكل المميزات اللي عايزها ونتفق على التفاصيل وطريقة الدفع.`);
+      }
+
+      const full = parts.join('\n\n');
+      liveTgText.textContent = full;
+      launchTgLink.href = `https://t.me/${tg}?text=${encodeURIComponent(full)}`;
+      return full;
+    }
+
+    document.querySelectorAll('#featChips .opt-chip').forEach(c => {
+      c.addEventListener('click', () => {
+        const f = c.dataset.feat;
+        if (curFeats.has(f)) { curFeats.delete(f); c.classList.remove('selected'); }
+        else { curFeats.add(f); c.classList.add('selected'); }
+        syncMessage();
+      });
+    });
+    senderName.addEventListener('input', syncMessage);
+    ideaText.addEventListener('input', syncMessage);
+
+    // =========================================================================
+    // ADMIN PANEL LOGIC
+    // =========================================================================
+    const adminModal = document.getElementById('adminModal');
+    const adminLoginView = document.getElementById('adminLoginView');
+    const adminDashView = document.getElementById('adminDashView');
+    const loginErr = document.getElementById('loginErr');
+
+    function openAdminModal() {
+      adminModal.classList.add('open');
+      loginErr.textContent = '';
+      if (adminAuthed) {
+        adminLoginView.style.display = 'none';
+        adminDashView.style.display = 'block';
+        renderAdminPanel();
+      } else {
+        adminLoginView.style.display = 'block';
+        adminDashView.style.display = 'none';
+      }
+    }
+
+    function closeAdminModal() {
+      adminModal.classList.remove('open');
+    }
+
+    document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
+    document.getElementById('footerAdminBtn').addEventListener('click', openAdminModal);
+    document.getElementById('maintAdminTrigger').addEventListener('click', openAdminModal);
+    document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+    adminModal.addEventListener('click', e => { if (e.target === adminModal) closeAdminModal(); });
+
+    // Shortcut Ctrl + Shift + A
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('admUserIn').value.trim();
+      const p = document.getElementById('admPassIn').value;
+      if (u === state.adminUser && p === state.adminPass) {
+        adminAuthed = true;
+        document.getElementById('admPassIn').value = '';
+        adminLoginView.style.display = 'none';
+        adminDashView.style.display = 'block';
+        document.getElementById('maintOverlay').classList.remove('active');
+        addLog('تم تسجيل دخول الأدمن بنجاح');
+        renderAdminPanel();
+        notify('مرحباً بك في لوحة تحكم AKIRA 👑');
+      } else {
+        loginErr.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة!';
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      adminAuthed = false;
+      closeAdminModal();
+      applyStateToUI();
+      notify('تم تسجيل الخروج من لوحة الأدمن');
+    });
+
+    // Admin Tabs
+    document.querySelectorAll('.a-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.a-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.a-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('ap-' + tab.dataset.ap).classList.add('active');
+      });
+    });
+
+    function renderAdminPanel() {
+      if (!adminAuthed) return;
+      document.getElementById('stTotalSrv').textContent = state.services.length;
+      document.getElementById('stOpenSrv').textContent = state.services.filter(s => s.enabled).length;
+      document.getElementById('stVisits').textContent = visits;
+      updateNotifUI();
+
+      // Services list in admin
+      const list = document.getElementById('adminServicesList');
+      list.innerHTML = state.services.map((s, i) => `
+        <div class="a-srv-row">
+          <div class="a-srv-info">
+            <strong>${escapeHtml(s.icon || '⚡')} ${escapeHtml(s.title)}</strong>
+            <small>${s.enabled ? 'مفتوحة ومتاحة للطلب' : 'مغلقة مؤقتاً'}</small>
+          </div>
+          <div class="a-srv-btns">
+            <button type="button" class="switch-btn ${s.enabled ? 'on' : 'off'}" data-toggle-srv="${i}">
+              ${s.enabled ? 'مفتوحة ✔' : 'مغلقة ✕'}
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" data-del-srv="${i}" style="padding:5px 11px; min-height:30px;">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-toggle-srv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.toggleSrv);
+          state.services[i].enabled = !state.services[i].enabled;
+          saveState();
+          addLog(`${state.services[i].enabled ? 'فتح' : 'إغلاق'} خدمة: ${state.services[i].title}`);
+          applyStateToUI();
+          notify(`تم ${state.services[i].enabled ? 'تفعيل' : 'إغلاق'} الخدمة بنجاح`);
+        });
+      });
+
+      list.querySelectorAll('[data-del-srv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.delSrv);
+          const name = state.services[i].title;
+          state.services.splice(i, 1);
+          saveState();
+          addLog(`حذف خدمة: ${name}`);
+          applyStateToUI();
+          notify('تم حذف الخدمة');
+        });
+      });
+
+      // Settings values
+      const wBtn = document.getElementById('toggleWorkStatusBtn');
+      wBtn.className = 'switch-btn ' + (state.workAvailable ? 'on' : 'off');
+      wBtn.textContent = state.workAvailable ? 'متاح الآن ✔' : 'مشغول حالياً';
+
+      const mBtn = document.getElementById('toggleMaintBtn');
+      mBtn.className = 'switch-btn ' + (state.maintenance ? 'on' : 'off');
+      mBtn.textContent = state.maintenance ? 'مفعّل (الموقع مغلق)' : 'مقفول';
+
+      document.getElementById('maintMsgInput').value = state.maintMessage || '';
+      document.getElementById('cfgTgUser').value = state.telegram || 'Eng_garbia';
+      document.getElementById('cfgDefaultTheme').value = state.defaultTheme || 'midnight';
+      document.getElementById('bcTitle').value = state.broadcast?.title || '';
+      document.getElementById('bcMsg').value = state.broadcast?.text || '';
+      document.getElementById('bcStyle').value = state.broadcast?.style || 'info';
+
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const box = document.getElementById('adminLogList');
+      if (!box) return;
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]"); } catch {}
+      if (!logs.length) {
+        box.innerHTML = `<div class="a-log-item">لا يوجد نشاط مسجل بعد.</div>`;
+        return;
+      }
+      box.innerHTML = logs.map(l => `<div class="a-log-item">${escapeHtml(l)}</div>`).join('');
+    }
+
+    // Add New Service
+    document.getElementById('addSrvBtn').addEventListener('click', () => {
+      const title = document.getElementById('newSrvTitle').value.trim();
+      const icon = document.getElementById('newSrvIcon').value.trim() || '⚡';
+      const desc = document.getElementById('newSrvDesc').value.trim();
+      const ptsRaw = document.getElementById('newSrvPoints').value.trim();
+      if (!title || !desc) {
+        notify('اكتب اسم الخدمة ووصفها الأول');
+        return;
+      }
+      const points = ptsRaw ? ptsRaw.split('\n').map(x => x.trim()).filter(Boolean) : ['تنفيذ احترافي مخصص', 'كود نظيف وأداء سريع'];
+      state.services.push({
+        id: 'srv-' + Date.now(),
+        title,
+        shortName: title,
+        icon,
+        desc,
+        points,
+        enabled: true
+      });
+      document.getElementById('newSrvTitle').value = '';
+      document.getElementById('newSrvDesc').value = '';
+      document.getElementById('newSrvPoints').value = '';
+      saveState();
+      addLog(`إضافة خدمة جديدة: ${title}`);
+      applyStateToUI();
+      notify('تمت إضافة الخدمة للموقع بنجاح! ⚡');
+    });
+
+    // Broadcast & Push Notification
+    document.getElementById('sendBroadcastBtn').addEventListener('click', () => {
+      const title = document.getElementById('bcTitle').value.trim();
+      const text = document.getElementById('bcMsg').value.trim();
+      const style = document.getElementById('bcStyle').value;
+      if (!text) {
+        notify('اكتب نص الإذاعة أو الإشعار أولاً');
+        return;
+      }
+      state.broadcast = { active: true, title, text, style, id: Date.now() };
+      saveState();
+      addLog(`نشر إذاعة وإشعار: ${title || text.slice(0, 28)}`);
+      applyStateToUI();
+      fireBrowserPush(title || 'إشعار جديد من AKIRA', text);
+      notify('تم نشر الإذاعة وإرسال الإشعار بنجاح! 📢');
+    });
+
+    document.getElementById('clearBroadcastBtn').addEventListener('click', () => {
+      state.broadcast.active = false;
+      saveState();
+      addLog('إيقاف شريط الإذاعة');
+      applyStateToUI();
+      notify('تم إيقاف شريط الإذاعة');
+    });
+
+    // Settings Toggles & Save
+    document.getElementById('toggleWorkStatusBtn').addEventListener('click', () => {
+      state.workAvailable = !state.workAvailable;
+      saveState();
+      addLog(`تغيير حالة العمل: ${state.workAvailable ? 'متاح' : 'مشغول'}`);
+      applyStateToUI();
+    });
+
+    document.getElementById('toggleMaintBtn').addEventListener('click', () => {
+      state.maintenance = !state.maintenance;
+      saveState();
+      addLog(`${state.maintenance ? 'تفعيل' : 'إيقاف'} وضع الصيانة`);
+      applyStateToUI();
+      notify(state.maintenance ? 'تم تفعيل وضع الصيانة (سيظهر للزوار بعد تسجيل خروجك)' : 'تم إيقاف وضع الصيانة');
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      state.maintMessage = document.getElementById('maintMsgInput').value.trim() || state.maintMessage;
+      state.telegram = document.getElementById('cfgTgUser').value.trim().replace(/^@/, '') || 'Eng_garbia';
+      state.defaultTheme = document.getElementById('cfgDefaultTheme').value;
+      const newU = document.getElementById('cfgNewAdminUser').value.trim();
+      const newP = document.getElementById('cfgNewAdminPass').value;
+      if (newU) state.adminUser = newU;
+      if (newP) state.adminPass = newP;
+      document.getElementById('cfgNewAdminUser').value = '';
+      document.getElementById('cfgNewAdminPass').value = '';
+      saveState();
+      addLog('تحديث إعدادات الموقع والأدمن');
+      applyStateToUI();
+      notify('تم حفظ الإعدادات بنجاح ✔');
+    });
+
+    // Export Updated index.html for Permanent GitHub Pages Sync
+    document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+      const cloneDoc = document.documentElement.cloneNode(true);
+      // Clean transient runtime states in exported file
+      cloneDoc.querySelector('#preloader')?.classList.remove('done');
+      cloneDoc.querySelector('#adminModal')?.classList.remove('open');
+      cloneDoc.querySelector('#maintOverlay')?.classList.remove('active');
+      cloneDoc.querySelector('#broadcastBar')?.classList.remove('active');
+      cloneDoc.querySelector('#servicesMount').innerHTML = '';
+      cloneDoc.querySelector('#typeChips').innerHTML = '';
+      cloneDoc.querySelector('#codeMount').innerHTML = '';
+      cloneDoc.querySelector('body').classList.remove('has-broadcast');
+
+      let html = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      const configBlock = `/*__AKIRA_CONFIG_START__*/\n    const DEFAULT_CONFIG = ${JSON.stringify(state, null, 2)};\n    /*__AKIRA_CONFIG_END__*/`;
+      html = html.replace(/\/\*__AKIRA_CONFIG_START__\*\/[\s\S]*?\/\*__AKIRA_CONFIG_END__\*\//, configBlock);
+
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      addLog('تصدير ملف index.html محدّث للنشر');
+      notify('تم تحميل index.html المحدّث! ارفعه على GitHub عشان التعديلات تسمّع للكل.');
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = cloneObj(DEFAULT_CONFIG);
+      addLog('استعادة الإعدادات الافتراضية');
+      applyStateToUI();
+      notify('تمت استعادة الإعدادات الافتراضية');
+    });
+
+    // =========================================================================
+    // VISUAL EFFECTS, BACKGROUND CANVAS, CODE STAGE, CLI
+    // =========================================================================
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('preloader').classList.add('done'), 550);
+    });
+
     const scrollProgress = document.getElementById('scrollProgress');
     const headerWrap = document.getElementById('headerWrap');
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
-      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-      scrollProgress.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      const maxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
+      scrollProgress.style.width = Math.min(100, Math.max(0, (h.scrollTop / maxScroll) * 100)) + '%';
       headerWrap.classList.toggle('scrolled', window.scrollY > 24);
     });
 
-    // 3. Cursor Aura & Card Spotlights
     const aura = document.getElementById('cursorAura');
+    function bindCardSpotlights() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      document.querySelectorAll('.lux-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--y', (e.clientY - rect.top) + 'px');
+        };
+      });
+    }
     if (window.matchMedia('(pointer: fine)').matches) {
       window.addEventListener('mousemove', (e) => {
         aura.style.opacity = '1';
@@ -2087,37 +2056,26 @@
       });
     }
 
-    document.querySelectorAll('.lux-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--x', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--y', (e.clientY - rect.top) + 'px');
-      });
-    });
-
-    // 4. Clean Architectural Code-Stream & Star-Node Canvas Background
+    // Background Canvas
     const canvas = document.getElementById('code-stage');
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0;
     const ptr = { x: -999, y: -999 };
-
     const codeFragments = [
-      'async def deploy():',
+      'import asyncio, aiohttp',
       'from fastapi import FastAPI',
-      'import telethon',
-      'GET /api/v2/status 200',
-      'class AkiraCore:',
-      'await bot.run_until_disconnected()',
+      'from telethon import TelegramClient',
+      'GET /api/v2/status 200 OK',
+      'class AkiraEngine:',
+      'await bot.polling(non_stop=True)',
       '<!DOCTYPE html>',
       'return {"dev": "@Eng_garbia"}',
-      'python3 engine.py --fast',
-      'android.build(mode="release")',
-      'webhook.listen(port=443)',
-      'pip install pyTelegramBotAPI'
+      'pip install pyTelegramBotAPI',
+      'webhook.verify(token=JWT)',
+      'python3 main.py --prod',
+      'android.build(release=True)'
     ];
-
-    let streams = [];
-    let particles = [];
+    let streams = [], particles = [];
 
     function themeRGB() {
       const s = getComputedStyle(document.body);
@@ -2130,94 +2088,65 @@
     function setupStage() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
-
-      const sCount = Math.min(18, Math.max(10, Math.floor(W / 85)));
+      const isMobile = W < 768;
+      const sCount = isMobile ? 9 : Math.min(18, Math.max(10, Math.floor(W / 85)));
       streams = Array.from({ length: sCount }, (_, idx) => ({
         text: codeFragments[idx % codeFragments.length],
         x: Math.random() * W,
-        y: (H / sCount) * idx + Math.random() * 40,
-        vx: (0.22 + Math.random() * 0.42) * (idx % 2 === 0 ? 1 : -1),
-        size: 11 + Math.random() * 2.5,
-        alpha: 0.055 + Math.random() * 0.085,
+        y: (H / sCount) * idx + Math.random() * 35,
+        vx: (0.2 + Math.random() * 0.38) * (idx % 2 === 0 ? 1 : -1),
+        size: isMobile ? 10 : 11 + Math.random() * 2,
+        alpha: isMobile ? 0.06 : 0.055 + Math.random() * 0.08,
         alt: idx % 2 === 0
       }));
-
-      const pCount = Math.min(36, Math.max(16, Math.floor(W / 40)));
+      const pCount = isMobile ? 14 : Math.min(34, Math.max(18, Math.floor(W / 42)));
       particles = Array.from({ length: pCount }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
-        r: 1.1 + Math.random() * 1.4
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+        r: 1.1 + Math.random() * 1.3
       }));
     }
 
     function renderStage() {
       ctx.clearRect(0, 0, W, H);
       const { a, b } = themeRGB();
-
-      // Smooth drifting programming lines in depth
       for (const st of streams) {
         ctx.font = `500 ${st.size}px JetBrains Mono, monospace`;
         ctx.fillStyle = `rgba(${st.alt ? b : a}, ${st.alpha})`;
         ctx.fillText(st.text, st.x, st.y);
         st.x += st.vx;
-
-        if (st.vx > 0 && st.x > W + 30) {
-          st.x = -260;
-          st.text = codeFragments[Math.floor(Math.random() * codeFragments.length)];
-        } else if (st.vx < 0 && st.x < -280) {
-          st.x = W + 30;
-          st.text = codeFragments[Math.floor(Math.random() * codeFragments.length)];
-        }
+        if (st.vx > 0 && st.x > W + 30) { st.x = -240; st.text = codeFragments[Math.floor(Math.random() * codeFragments.length)]; }
+        else if (st.vx < 0 && st.x < -260) { st.x = W + 30; st.text = codeFragments[Math.floor(Math.random() * codeFragments.length)]; }
       }
-
-      // Subtle luxury neural particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > W) p.vx *= -1;
         if (p.y < 0 || p.y > H) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${b}, 0.28)`;
-        ctx.fill();
-
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${b}, 0.28)`; ctx.fill();
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 135) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(${a}, ${(1 - d / 135) * 0.1})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
+          if (d < 125) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${a}, ${(1 - d / 125) * 0.09})`; ctx.lineWidth = 0.7; ctx.stroke();
           }
         }
-
         const md = Math.hypot(p.x - ptr.x, p.y - ptr.y);
-        if (md < 160) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(ptr.x, ptr.y);
-          ctx.strokeStyle = `rgba(${b}, ${(1 - md / 160) * 0.22})`;
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
+        if (md < 150) {
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(ptr.x, ptr.y);
+          ctx.strokeStyle = `rgba(${b}, ${(1 - md / 150) * 0.2})`; ctx.lineWidth = 0.9; ctx.stroke();
         }
       }
-
       requestAnimationFrame(renderStage);
     }
-
     setupStage();
     renderStage();
     window.addEventListener('resize', setupStage);
     window.addEventListener('mousemove', e => { ptr.x = e.clientX; ptr.y = e.clientY; });
 
-    // 5. Theme Switcher & Mobile Menu
+    // Theme Switcher & Burger
     document.querySelectorAll('.p-dot').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.p-dot').forEach(d => d.classList.remove('active'));
@@ -2231,91 +2160,76 @@
     burgerBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
     navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
 
-    // 6. Dynamic Role Typer
+    // Dynamic Role Typer
     const lines = [
-      'برمجة وتطوير بوتات تليجرام بلغة Python',
-      'تصميم وبناء مواقع ويب فخمة بـ HTML & Python',
-      'تطوير تطبيقات أندرويد حديثة وسريعة',
-      'برمجة وتوصيل الـ APIs لأي موقع أو نظام'
+      'متوفر برمجة بوتات تليجرام بأقوى مكاتب Python',
+      'برمجة وتوصيل REST APIs و Webhooks لأي نظام',
+      'تصميم مواقع ويب فخمة للموبايل والكمبيوتر',
+      'تطوير تطبيقات أندرويد ولوحات تحكم متكاملة'
     ];
     const typeSlot = document.getElementById('typeSlot');
     let li = 0, ci = 0, erasing = false;
-
     function runTyper() {
       const str = lines[li];
       if (!erasing) {
         typeSlot.textContent = str.slice(0, ++ci);
-        if (ci === str.length) {
-          erasing = true;
-          return setTimeout(runTyper, 1900);
-        }
+        if (ci === str.length) { erasing = true; return setTimeout(runTyper, 1900); }
       } else {
         typeSlot.textContent = str.slice(0, --ci);
-        if (ci === 0) {
-          erasing = false;
-          li = (li + 1) % lines.length;
-        }
+        if (ci === 0) { erasing = false; li = (li + 1) % lines.length; }
       }
-      setTimeout(runTyper, erasing ? 32 : 58);
+      setTimeout(runTyper, erasing ? 30 : 55);
     }
     runTyper();
 
-    // 7. Interactive Hero Code Stage + Animated Pipeline
+    // Hero Code Tabs
     const codeTabs = {
       arch: [
-        `<span class="c-cm"># AKIRA — Software Architecture Profile</span>`,
-        `<span class="c-kw">class</span> <span class="c-cl">AkiraStudio</span>:`,
-        `    name <span class="c-op">=</span> <span class="c-st">"AKIRA"</span>`,
-        `    contact <span class="c-op">=</span> <span class="c-st">"@Eng_garbia"</span>`,
-        `    favorite <span class="c-op">=</span> <span class="c-st">"Python"</span>`,
-        `    stack <span class="c-op">=</span> [<span class="c-st">"Python"</span>, <span class="c-st">"HTML"</span>, <span class="c-st">"APIs"</span>, <span class="c-st">"Android"</span>]`,
-        ``,
-        `    <span class="c-kw">async def</span> <span class="c-fn">ship</span>(self, project):`,
-        `        <span class="c-kw">return</span> {`,
-        `            <span class="c-st">"craft"</span>: <span class="c-st">"Luxury Grade"</span>,`,
-        `            <span class="c-st">"pricing"</span>: <span class="c-st">"Flexible_By_Scope"</span>,`,
-        `            <span class="c-st">"ready"</span>: <span class="c-kw">True</span>`,
-        `        }`
-      ],
-      bots: [
-        `<span class="c-cm"># Async Telegram Bot Engine</span>`,
-        `<span class="c-kw">from</span> akira_bots <span class="c-kw">import</span> Engine`,
-        ``,
-        `bot <span class="c-op">=</span> <span class="c-cl">Engine</span>(owner<span class="c-op">=</span><span class="c-st">"@Eng_garbia"</span>)`,
-        ``,
-        `<span class="c-op">@</span>bot.<span class="c-fn">handler</span>(<span class="c-st">"/start"</span>)`,
-        `<span class="c-kw">async def</span> <span class="c-fn">init_session</span>(ctx):`,
-        `    <span class="c-kw">await</span> ctx.<span class="c-fn">reply</span>(`,
-        `        <span class="c-st">"⚡ Powered by AKIRA | Python Core"</span>,`,
-        `        secure<span class="c-op">=</span><span class="c-kw">True</span>`,
-        `    )`,
-        ``,
-        `bot.<span class="c-fn">launch</span>(uptime<span class="c-op">=</span><span class="c-st">"24/7"</span>)`
-      ],
-      apis: [
-        `<span class="c-cm"># High-Speed API Integration Bridge</span>`,
+        `<span class="c-cm"># AKIRA — Python &amp; API Core Engine</span>`,
+        `<span class="c-kw">import</span> asyncio, aiohttp, telebot`,
         `<span class="c-kw">from</span> fastapi <span class="c-kw">import</span> FastAPI`,
         ``,
-        `app <span class="c-op">=</span> <span class="c-cl">FastAPI</span>(title<span class="c-op">=</span><span class="c-st">"AKIRA Gateway"</span>)`,
+        `<span class="c-kw">class</span> <span class="c-cl">AkiraDev</span>:`,
+        `    favorite <span class="c-op">=</span> <span class="c-st">"Python 3.12"</span>`,
+        `    libs <span class="c-op">=</span> [<span class="c-st">"Telethon"</span>, <span class="c-st">"FastAPI"</span>, <span class="c-st">"Flask"</span>, <span class="c-st">"Pillow"</span>]`,
+        `    payments <span class="c-op">=</span> <span class="c-st">"All_Methods_Available"</span>`,
         ``,
-        `<span class="c-op">@</span>app.<span class="c-fn">post</span>(<span class="c-st">"/v2/connect"</span>)`,
-        `<span class="c-kw">async def</span> <span class="c-fn">connect_system</span>(target: <span class="c-cl">str</span>):`,
+        `    <span class="c-kw">async def</span> <span class="c-fn">deploy</span>(self, idea: <span class="c-cl">str</span>):`,
+        `        <span class="c-kw">return</span> {<span class="c-st">"status"</span>: <span class="c-st">"200 OK"</span>, <span class="c-st">"dev"</span>: <span class="c-st">"@Eng_garbia"</span>}`
+      ],
+      bots: [
+        `<span class="c-cm"># High-Speed Async Telegram Bot</span>`,
+        `<span class="c-kw">from</span> telethon <span class="c-kw">import</span> TelegramClient, events`,
+        ``,
+        `client <span class="c-op">=</span> <span class="c-cl">TelegramClient</span>(<span class="c-st">"akira_bot"</span>, API_ID, API_HASH)`,
+        ``,
+        `<span class="c-op">@</span>client.<span class="fn c-fn">on</span>(events.<span class="c-cl">NewMessage</span>(pattern<span class="op c-op">=</span><span class="c-st">"/start"</span>))`,
+        `<span class="c-kw">async def</span> <span class="c-fn">start_handler</span>(event):`,
+        `    <span class="c-kw">await</span> event.<span class="c-fn">reply</span>(<span class="c-st">"⚡ AKIRA Bot Engine Active 24/7"</span>)`,
+        ``,
+        `client.<span class="c-fn">run_until_disconnected</span>()`
+      ],
+      apis: [
+        `<span class="c-cm"># Universal REST API &amp; Webhook Gateway</span>`,
+        `<span class="c-kw">from</span> fastapi <span class="c-kw">import</span> FastAPI, Header`,
+        ``,
+        `app <span class="c-op">=</span> <span class="c-cl">FastAPI</span>(title<span class="c-op">=</span><span class="c-st">"AKIRA API v2"</span>)`,
+        ``,
+        `<span class="c-op">@</span>app.<span class="c-fn">post</span>(<span class="c-st">"/api/v2/integrate"</span>)`,
+        `<span class="c-kw">async def</span> <span class="c-fn">connect_service</span>(endpoint: <span class="c-cl">str</span>):`,
         `    <span class="c-kw">return</span> {`,
-        `        <span class="c-st">"status"</span>: <span class="c-st">"CONNECTED"</span>,`,
-        `        <span class="c-st">"target"</span>: target,`,
-        `        <span class="c-st">"dev"</span>: <span class="c-st">"https://t.me/Eng_garbia"</span>`,
+        `        <span class="c-st">"connected"</span>: <span class="c-kw">True</span>,`,
+        `        <span class="c-st">"target"</span>: endpoint,`,
+        `        <span class="c-st">"telegram"</span>: <span class="c-st">"https://t.me/Eng_garbia"</span>`,
         `    }`
       ]
     };
 
     const codeMount = document.getElementById('codeMount');
     function mountCode(key) {
-      codeMount.innerHTML = codeTabs[key]
-        .map((line, i) => `<div class="code-r"><span class="code-n">${i + 1}</span><span>${line || '&nbsp;'}</span></div>`)
-        .join('');
+      codeMount.innerHTML = codeTabs[key].map((line, i) => `<div class="code-r"><span class="code-n">${i + 1}</span><span>${line || '&nbsp;'}</span></div>`).join('');
     }
     mountCode('arch');
-
     document.querySelectorAll('.st-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.st-tab').forEach(t => t.classList.remove('active'));
@@ -2326,10 +2240,10 @@
 
     const pipeNodes = document.querySelectorAll('.pipe-node');
     const pulseMsgs = [
-      'Python 3.12 Core • Optimal',
-      'Telegram Bots • 24/7 Active',
-      'Web & Android UI • Responsive',
-      'REST API Gateway • 200 OK'
+      'Python 3.12 • Core Engine Active',
+      'Libraries Loaded • Telethon / FastAPI',
+      'REST API Gateway • 200 Connected',
+      'Production Ready • Mobile + Desktop'
     ];
     let pStep = 0;
     const livePulseTxt = document.getElementById('livePulseTxt');
@@ -2339,171 +2253,79 @@
       livePulseTxt.textContent = pulseMsgs[pStep];
     }, 2400);
 
-    // 8. Interactive Project Builder -> Realistic Telegram Message
-    let curType = 'بوت تليجرام';
-    const curFeats = new Set();
-
-    const typeChips = document.querySelectorAll('#typeChips .opt-chip');
-    const featChips = document.querySelectorAll('#featChips .opt-chip');
-    const senderName = document.getElementById('senderName');
-    const ideaText = document.getElementById('ideaText');
-    const liveTgText = document.getElementById('liveTgText');
-    const launchTgLink = document.getElementById('launchTgLink');
-    const msgClock = document.getElementById('msgClock');
-
-    function updateClock() {
-      const now = new Date();
-      msgClock.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-    }
-    updateClock();
-    setInterval(updateClock, 30000);
-
-    function syncMessage() {
-      const name = senderName.value.trim();
-      const idea = ideaText.value.trim();
-      const feats = Array.from(curFeats);
-
-      const parts = [];
-      parts.push(name ? `أهلاً مطور AKIRA، معاك ${name} 👋` : `أهلاً مطور AKIRA 👋`);
-      parts.push(`حابب أبني مشروع جديد: ${curType}`);
-      if (feats.length) {
-        parts.push(`المميزات المطلوبة: ${feats.join(' • ')}`);
-      }
-      if (idea) {
-        parts.push(`تفاصيل الفكرة:\n${idea}`);
-      } else {
-        parts.push(`ممكن نتفق على التفاصيل والتكلفة؟`);
-      }
-
-      const full = parts.join('\n\n');
-      liveTgText.textContent = full;
-      launchTgLink.href = `https://t.me/Eng_garbia?text=${encodeURIComponent(full)}`;
-      return full;
-    }
-
-    typeChips.forEach(c => {
-      c.addEventListener('click', () => {
-        typeChips.forEach(x => x.classList.remove('selected'));
-        c.classList.add('selected');
-        curType = c.dataset.val;
-        syncMessage();
-      });
-    });
-
-    featChips.forEach(c => {
-      c.addEventListener('click', () => {
-        const f = c.dataset.feat;
-        if (curFeats.has(f)) {
-          curFeats.delete(f);
-          c.classList.remove('selected');
-        } else {
-          curFeats.add(f);
-          c.classList.add('selected');
-        }
-        syncMessage();
-      });
-    });
-
-    senderName.addEventListener('input', syncMessage);
-    ideaText.addEventListener('input', syncMessage);
-
-    document.querySelectorAll('[data-pick]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const val = btn.dataset.pick;
-        typeChips.forEach(x => x.classList.toggle('selected', x.dataset.val === val));
-        curType = val;
-        syncMessage();
-        document.getElementById('builder').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-    syncMessage();
-
-    // 9. Copy & Toast
-    const toastEl = document.getElementById('toast');
-    let tmr;
-    function notify(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      clearTimeout(tmr);
-      tmr = setTimeout(() => toastEl.classList.remove('show'), 2500);
-    }
-
+    // Copy Helpers
     async function copyStr(str, label) {
-      try {
-        await navigator.clipboard.writeText(str);
-      } catch {
+      try { await navigator.clipboard.writeText(str); }
+      catch {
         const ta = document.createElement('textarea');
-        ta.value = str;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
+        ta.value = str; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
       }
       notify(label);
     }
-
     document.getElementById('copyMsgBtn').addEventListener('click', () => copyStr(syncMessage(), 'تم نسخ نص الرسالة!'));
-    document.getElementById('copyHandleBtn').addEventListener('click', () => copyStr('@Eng_garbia', 'تم نسخ اليوزر @Eng_garbia!'));
+    document.getElementById('copyHandleBtn').addEventListener('click', () => copyStr('@' + (state.telegram || 'Eng_garbia'), 'تم نسخ اليوزر!'));
 
-    // 10. Interactive CLI
+    // Interactive CLI
     const cliOut = document.getElementById('cliOut');
     const cliForm = document.getElementById('cliForm');
     const cliInput = document.getElementById('cliInput');
-
-    const cliCmds = {
-      help: `Commands:\n  • whoami   -> التعريف الشخصي\n  • services -> الخدمات المتوفرة\n  • stack    -> اللغات والتقنيات\n  • contact  -> رابط التواصل تليجرام\n  • clear    -> مسح الشاشة`,
-      whoami: `Brand     : AKIRA\nRole      : Telegram Bots, Web, Android & API Developer\nFavorite  : Python ★\nTelegram  : @Eng_garbia\nStatus    : Online & Ready`,
-      services: `[✔] برمجة وتطوير بوتات تليجرام احترافية\n[✔] تصميم وبرمجة مواقع الويب (HTML & Python)\n[✔] تطوير تطبيقات الأندرويد\n[✔] برمجة وتوصيل الـ APIs لأي موقع أو نظام\n[i] التكلفة مرنة حسب تفاصيل مشروعك.`,
-      stack: `★ Python (Primary & Favorite)\n• HTML5, CSS3, Modern JavaScript\n• Telegram Bot API, Telethon, FastAPI, Flask\n• Android Apps & REST API Integration`,
-      contact: `Telegram Direct: https://t.me/Eng_garbia\nUsername: @Eng_garbia`
-    };
 
     function execCLI(raw) {
       const cmd = raw.trim().toLowerCase();
       if (!cmd) return;
       if (cmd === 'clear') {
-        cliOut.innerHTML = `<div class="cli-line" style="color:#34d399;">✔ Console cleared. Type 'help' for commands.</div>`;
+        cliOut.innerHTML = `<div class="cli-line" style="color:#34d399;">✔ Console cleared. Type 'help'.</div>`;
+        return;
+      }
+      if (cmd === 'admin') {
+        openAdminModal();
         return;
       }
 
+      const cliCmds = {
+        help: `Commands:\n  • whoami   -> التعريف الشخصي\n  • python   -> مكاتب بايثون والـ APIs\n  • services -> الخدمات المتوفرة حالياً\n  • payment  -> طرق الدفع المتاحة\n  • admin    -> فتح لوحة تحكم الأدمن\n  • clear    -> مسح الشاشة`,
+        whoami: `Brand     : AKIRA\nRole      : Python, Telegram Bots, Web, Android & API Developer\nTelegram  : @${state.telegram}\nStatus    : ${state.workAvailable ? 'Available' : 'Busy'}`,
+        python: `Core      : Python 3.12 ★\nBots      : pyTelegramBotAPI, Telethon, Asyncio\nAPIs/Web  : FastAPI, Flask, aiohttp, Requests, Webhooks, HTML5\nTools     : Pillow, yt-dlp, SQLite3, PySocks`,
+        services: state.services.map(s => `[${s.enabled ? '✔' : '✕'}] ${s.title}`).join('\n'),
+        payment: `[✔] متوفر جميع أنواع طرق الدفع\n[i] ابعت وصف فكرتك والمميزات المطلوبة على @${state.telegram} للاتفاق فوراً.`
+      };
+
       const q = document.createElement('div');
       q.className = 'cli-line';
-      q.innerHTML = `<span class="cli-prompt">akira@cloud:~$</span> ${raw.replace(/</g, '&lt;')}`;
+      q.innerHTML = `<span class="cli-prompt">akira@cloud:~$</span> ${escapeHtml(raw)}`;
       cliOut.appendChild(q);
 
       const a = document.createElement('div');
       a.className = 'cli-line';
-      if (cliCmds[cmd]) {
-        a.style.color = '#e2e8f0';
-        a.textContent = cliCmds[cmd];
-      } else {
-        a.style.color = '#fb7185';
-        a.textContent = `Command not found: '${cmd}'. Type 'help'.`;
-      }
+      if (cliCmds[cmd]) { a.style.color = '#e2e8f0'; a.textContent = cliCmds[cmd]; }
+      else { a.style.color = '#fb7185'; a.textContent = `Command not found: '${cmd}'. Type 'help'.`; }
       cliOut.appendChild(a);
       cliOut.scrollTop = cliOut.scrollHeight;
     }
 
-    cliForm.addEventListener('submit', e => {
-      e.preventDefault();
-      execCLI(cliInput.value);
-      cliInput.value = '';
-    });
+    cliForm.addEventListener('submit', e => { e.preventDefault(); execCLI(cliInput.value); cliInput.value = ''; });
+    document.querySelectorAll('.cli-btn').forEach(b => b.addEventListener('click', () => execCLI(b.dataset.c)));
 
-    document.querySelectorAll('.cli-btn').forEach(b => {
-      b.addEventListener('click', () => execCLI(b.dataset.c));
-    });
-
-    // 11. Scroll Reveal
+    // Scroll Reveal
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add('in');
-          io.unobserve(en.target);
-        }
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Initial Render
+    applyStateToUI();
+
+    // If broadcast is active on load and user allowed notifications, show push once per broadcast ID
+    if (state.broadcast && state.broadcast.active && state.broadcast.id) {
+      const seenKey = 'akira_seen_bc_' + state.broadcast.id;
+      if (!localStorage.getItem(seenKey)) {
+        fireBrowserPush(state.broadcast.title || 'إعلان جديد من AKIRA', state.broadcast.text);
+        localStorage.setItem(seenKey, '1');
+      }
+    }
   </script>
 </body>
 </html>
