@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>AKIRA — Software Architect &amp; Systems Developer</title>
+  <meta name="description" content="AKIRA — برمجة وتطوير بوتات تليجرام، مواقع الويب، تطبيقات الأندرويد، وربط وبرمجة الـ APIs بلغة Python و HTML. تواصل عبر تليجرام @Eng_garbia" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    @property --beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --bg: #030408;
+      --bg-2: #070912;
+      --surface: rgba(12, 15, 26, 0.62);
+      --surface-strong: rgba(14, 18, 32, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.16);
+      --accent: #6366f1;
+      --accent-2: #38bdf8;
+      --accent-3: #c084fc;
+      --rgb-1: 99, 102, 241;
+      --rgb-2: 56, 189, 248;
+      --gold: #eab308;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --font-display: 'Syne', 'JetBrains Mono', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Curated Luxury Palettes */
+    body[data-theme="obsidian-gold"] {
+      --accent: #d4af37;
+      --accent-2: #fde68a;
+      --accent-3: #b45309;
+      --rgb-1: 212, 175, 55;
+      --rgb-2: 253, 230, 138;
+    }
+
+    body[data-theme="cyber-emerald"] {
+      --accent: #10b981;
+      --accent-2: #2dd4bf;
+      --accent-3: #34d399;
+      --rgb-1: 16, 185, 129;
+      --rgb-2: 45, 212, 191;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      selection-background-color: rgba(var(--rgb-1), 0.35);
+    }
+
+    ::selection {
+      background: rgba(var(--rgb-1), 0.38);
+      color: #fff;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      border-radius: 99px;
+    }
+
+    /* Top Scroll Progress Beam */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 2000;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+      box-shadow: 0 0 14px rgba(var(--rgb-2), 0.85);
+      transition: width 0.08s linear;
+    }
+
+    /* Fast Luxury Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: #020306;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .pre-box {
+      text-align: center;
+      direction: ltr;
+    }
+    .pre-logo {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      background: linear-gradient(110deg, #fff, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+    }
+    .pre-bar {
+      width: 180px;
+      height: 2px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 99px;
+      margin-inline: auto;
+      overflow: hidden;
+    }
+    .pre-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      animation: preLoad 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes preLoad {
+      to { width: 100%; }
+    }
+
+    /* Atmospheric Multi-Layer Background */
+    #code-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -4;
+      pointer-events: none;
+    }
+
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.32;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+      transition: background 0.6s ease;
+    }
+    .aurora-orb.one {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(var(--rgb-1), 0.75), transparent 70%);
+    }
+    .aurora-orb.two {
+      width: 480px;
+      height: 480px;
+      bottom: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(var(--rgb-2), 0.55), transparent 70%);
+      animation-delay: -6s;
+    }
+    .aurora-orb.three {
+      width: 340px;
+      height: 340px;
+      top: 42%;
+      left: 48%;
+      background: radial-gradient(circle, rgba(var(--rgb-1), 0.35), transparent 70%);
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -35px) scale(1.12); }
+    }
+
+    /* Fine Architectural Grid & Noise */
+    .grid-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+    }
+
+    .cursor-aura {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle, rgba(var(--rgb-2), 0.085), transparent 65%);
+      transform: translate(-50%, -50%);
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .container {
+      width: min(1180px, 91%);
+      margin-inline: auto;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= NAVBAR ================= */
+    .header-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: top 0.3s ease;
+    }
+    .header-wrap.scrolled { top: 10px; }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(8, 10, 18, 0.65);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .header-wrap.scrolled .nav-bar {
+      background: rgba(6, 8, 15, 0.86);
+      border-color: rgba(var(--rgb-1), 0.28);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+      padding-inline: 4px;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(var(--rgb-1), 0.28), rgba(var(--rgb-2), 0.2));
+      border: 1px solid rgba(var(--rgb-2), 0.45);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(var(--rgb-1), 0.35);
+      position: relative;
+    }
+
+    .brand-emblem svg {
+      width: 18px;
+      height: 18px;
+      color: #fff;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #ffffff 30%, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-menu a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .palette-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .p-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .p-dot:hover { transform: scale(1.22); }
+    .p-dot.active { border-color: #fff; transform: scale(1.18); }
+    .p-dot[data-t="midnight"] { background: linear-gradient(135deg, #6366f1, #38bdf8); }
+    .p-dot[data-t="obsidian-gold"] { background: linear-gradient(135deg, #d4af37, #fde68a); }
+    .p-dot[data-t="cyber-emerald"] { background: linear-gradient(135deg, #10b981, #2dd4bf); }
+
+    .burger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ================= LUXURY BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: var(--font-ar);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #030408;
+      font-weight: 700;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 12px 30px rgba(var(--rgb-1), 0.35);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.45) 50%, transparent 75%);
+      transform: translateX(120%);
+      transition: transform 0.65s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.3) inset, 0 18px 42px rgba(var(--rgb-1), 0.5);
+    }
+
+    .btn-primary:hover::after { transform: translateX(-120%); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: var(--border-hi);
+      color: #fff;
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .btn-glass:hover {
+      background: rgba(var(--rgb-1), 0.14);
+      border-color: rgba(var(--rgb-2), 0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 17px;
+      font-size: 0.84rem;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      padding: 152px 0 88px;
+      position: relative;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-hi);
+      backdrop-filter: blur(10px);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 7.6vw, 5.8rem);
+      font-weight: 800;
+      letter-spacing: 6px;
+      line-height: 0.98;
+      direction: ltr;
+      display: inline-block;
+      background: linear-gradient(125deg, #ffffff 10%, #cbd5e1 42%, var(--accent-2) 72%, var(--accent) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 7s linear infinite;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 12px 35px rgba(var(--rgb-1), 0.25));
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    .hero-headline {
+      font-size: clamp(1.45rem, 2.9vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.38;
+      color: #f1f5f9;
+      margin-bottom: 18px;
+    }
+
+    .hero-headline span {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-type-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-radius: 14px;
+      background: rgba(12, 15, 26, 0.78);
+      border: 1px solid rgba(var(--rgb-2), 0.24);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+      min-height: 46px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .type-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      background: rgba(var(--rgb-2), 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      direction: ltr;
+    }
+
+    .caret {
+      width: 2px;
+      height: 1.15em;
+      background: var(--accent-2);
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    .hero-desc {
+      color: var(--text-2);
+      font-size: 1.02rem;
+      max-width: 560px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      direction: ltr;
+    }
+
+    .pill-tag.py-fav {
+      background: rgba(var(--rgb-2), 0.1);
+      border-color: rgba(var(--rgb-2), 0.35);
+      color: #fff;
+    }
+
+    /* ================= ANIMATED BORDER BEAM STAGE CARD ================= */
+    .beam-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        rgba(255,255,255,0.06) 0deg,
+        rgba(255,255,255,0.06) 260deg,
+        var(--accent) 310deg,
+        var(--accent-2) 340deg,
+        rgba(255,255,255,0.06) 360deg
+      );
+      animation: spinBeam 6s linear infinite;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(var(--rgb-1), 0.14);
+    }
+
+    @keyframes spinBeam {
+      to { --beam-angle: 360deg; }
+    }
+
+    .dev-stage {
+      background: linear-gradient(165deg, rgba(11, 14, 24, 0.96), rgba(5, 7, 13, 0.98));
+      border-radius: calc(var(--radius-xl) - 1.5px);
+      overflow: hidden;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .win-lights {
+      display: flex;
+      gap: 7px;
+    }
+    .win-lights i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+    .win-lights i:nth-child(1) { background: #fb7185; }
+    .win-lights i:nth-child(2) { background: #fbbf24; }
+    .win-lights i:nth-child(3) { background: #34d399; }
+
+    .stage-tabs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+    }
+
+    .st-tab {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-3);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .st-tab.active, .st-tab:hover {
+      color: #fff;
+      background: rgba(var(--rgb-1), 0.16);
+      border-color: rgba(var(--rgb-2), 0.3);
+    }
+
+    .stage-body {
+      padding: 20px 18px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.82;
+      min-height: 278px;
+      overflow-x: auto;
+    }
+
+    .code-r {
+      display: flex;
+      gap: 14px;
+    }
+    .code-n {
+      color: #334155;
+      min-width: 18px;
+      text-align: right;
+      user-select: none;
+    }
+
+    .c-kw { color: #c084fc; }
+    .c-fn { color: #38bdf8; }
+    .c-cl { color: #fbbf24; }
+    .c-st { color: #34d399; }
+    .c-cm { color: #64748b; font-style: italic; }
+    .c-op { color: #f472b6; }
+
+    /* Live Pipeline Architecture Strip inside Hero Card */
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .pipe-node {
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-2);
+      transition: all 0.35s ease;
+    }
+    .pipe-node.lit {
+      background: rgba(var(--rgb-1), 0.16);
+      border-color: rgba(var(--rgb-2), 0.5);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(var(--rgb-1), 0.28);
+    }
+
+    .stage-foot {
+      padding: 10px 18px;
+      background: rgba(0, 0, 0, 0.35);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-3);
+    }
+
+    .stage-foot .ok {
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= SLEEK RUNNING CODE TICKER ================= */
+    .ticker-wrap {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 9, 18, 0.65);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      animation: tickerMove 32s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .tk-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-2);
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tk-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+    }
+
+    /* ================= SECTIONS & HEADINGS ================= */
+    .section {
+      padding: 94px 0;
+      position: relative;
+    }
+
+    .sec-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 56px;
+    }
+
+    .sec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 2px;
+      color: var(--accent-2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(var(--rgb-2), 0.08);
+      border: 1px solid rgba(var(--rgb-2), 0.24);
+      margin-bottom: 16px;
+      direction: ltr;
+    }
+
+    .sec-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.24;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sec-sub {
+      color: var(--text-2);
+      font-size: 1rem;
+    }
+
+    /* ================= LUXURY GLASS CARD ================= */
+    .lux-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .lux-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(var(--rgb-2), 0.13), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .lux-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(var(--rgb-2), 0.35);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .lux-card:hover::before { opacity: 1; }
+
+    /* ================= PERSONAL PROFILE BENTO ================= */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .b-identity {
+      grid-column: span 7;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .b-python {
+      grid-column: span 5;
+      padding: 36px;
+      background: linear-gradient(155deg, rgba(var(--rgb-1), 0.16), rgba(11, 14, 24, 0.85) 55%, rgba(var(--rgb-2), 0.12));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .b-metric {
+      grid-column: span 4;
+      padding: 26px;
+    }
+
+    .id-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .id-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 30px rgba(var(--rgb-1), 0.35);
+    }
+
+    .id-badge-in {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: #060810;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .id-meta h3 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .id-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-2);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .id-bio {
+      color: #cbd5e1;
+      font-size: 1.01rem;
+      line-height: 1.85;
+    }
+
+    .id-grid-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .id-stat {
+      padding: 15px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .id-stat strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .id-stat small {
+      font-size: 0.78rem;
+      color: var(--text-2);
+    }
+
+    .py-star {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      color: #fde047;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .py-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      direction: ltr;
+      justify-content: flex-end;
+    }
+
+    .py-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(4, 6, 12, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    .metric-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(var(--rgb-1), 0.2), rgba(var(--rgb-2), 0.12));
+      border: 1px solid rgba(var(--rgb-2), 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--accent-2);
+      margin-bottom: 16px;
+    }
+
+    .b-metric h4 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .b-metric p {
+      font-size: 0.91rem;
+      color: var(--text-2);
+    }
+
+    /* ================= SERVICES ARCHITECTURE ================= */
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .srv-item {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .srv-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .srv-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(var(--rgb-1), 0.22), rgba(var(--rgb-2), 0.12));
+      border: 1px solid rgba(var(--rgb-2), 0.3);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(var(--rgb-1), 0.22);
+    }
+
+    .srv-right-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .srv-num {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.14);
+      line-height: 1;
+    }
+
+    .srv-avail {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    .srv-item h3 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .srv-item p {
+      color: var(--text-2);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .srv-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .srv-list li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .srv-list li svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .srv-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .srv-pricing {
+      font-size: 0.83rem;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+
+    .srv-trigger {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hi);
+      color: #fff;
+      font-family: var(--font-ar);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .srv-trigger:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #030408;
+      transform: translateX(-3px);
+    }
+
+    /* ================= PROJECT CONFIGURATOR + REALISTIC TELEGRAM UI ================= */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .config-card {
+      padding: 36px;
+    }
+
+    .cfg-group {
+      margin-bottom: 26px;
+    }
+    .cfg-group:last-child { margin-bottom: 0; }
+
+    .cfg-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 13px;
+      color: #f1f5f9;
+    }
+
+    .cfg-step {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(var(--rgb-1), 0.2);
+      border: 1px solid rgba(var(--rgb-2), 0.4);
+      color: var(--accent-2);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .opt-chip {
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .opt-chip:hover {
+      border-color: rgba(var(--rgb-2), 0.45);
+      color: #fff;
+    }
+
+    .opt-chip.selected {
+      background: linear-gradient(135deg, rgba(var(--rgb-1), 0.28), rgba(var(--rgb-2), 0.2));
+      border-color: var(--accent-2);
+      color: #fff;
+      box-shadow: 0 0 22px rgba(var(--rgb-1), 0.25);
+    }
+
+    .inp {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(4, 6, 12, 0.7);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-family: var(--font-ar);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .inp:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(var(--rgb-2), 0.16);
+    }
+    .inp + .inp { margin-top: 12px; }
+    textarea.inp { min-height: 104px; resize: vertical; }
+
+    /* Realistic Telegram Dark Chat Frame */
+    .tg-device {
+      position: sticky;
+      top: 94px;
+      border-radius: var(--radius-xl);
+      background: #0e1621;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.65);
+    }
+
+    .tg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #17212b;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tg-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tg-ava {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #030408;
+    }
+
+    .tg-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .tg-sub {
+      font-size: 0.76rem;
+      color: #6ab2f2;
+      font-family: var(--font-mono);
+      direction: ltr;
+      display: block;
+    }
+
+    .tg-chat-area {
+      padding: 20px 18px;
+      min-height: 250px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(var(--rgb-1), 0.12), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(var(--rgb-2), 0.08), transparent 50%),
+        #0e1621;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .tg-date-pill {
+      align-self: center;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      background: rgba(23, 33, 43, 0.85);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .tg-msg-out {
+      align-self: flex-start;
+      max-width: 96%;
+      background: #2b5278;
+      color: #f8fafc;
+      padding: 13px 15px 10px;
+      border-radius: 16px 4px 16px 16px;
+      font-size: 0.91rem;
+      line-height: 1.78;
+      white-space: pre-line;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .tg-msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      font-size: 0.68rem;
+      color: #9ec5e8;
+      margin-top: 6px;
+      direction: ltr;
+    }
+
+    .tg-footer-bar {
+      padding: 16px 18px;
+      background: #17212b;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      gap: 10px;
+    }
+
+    .tg-footer-bar .btn { width: 100%; border-radius: 14px; }
+
+    /* ================= INTERACTIVE TERMINAL ================= */
+    .cli-box {
+      max-width: 880px;
+      margin-inline: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .cli-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-2);
+    }
+
+    .cli-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(4, 6, 12, 0.4);
+    }
+
+    .cli-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(var(--rgb-1), 0.14);
+      border: 1px solid rgba(var(--rgb-2), 0.28);
+      color: var(--accent-2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cli-btn:hover {
+      background: rgba(var(--rgb-1), 0.3);
+      color: #fff;
+    }
+
+    .cli-out {
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      min-height: 190px;
+      max-height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: rgba(3, 4, 8, 0.72);
+    }
+
+    .cli-line { white-space: pre-wrap; word-break: break-word; }
+    .cli-prompt { color: var(--accent-2); font-weight: 700; }
+
+    .cli-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(12, 15, 26, 0.7);
+      font-family: var(--font-mono);
+    }
+
+    .cli-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      background: rgba(3, 4, 8, 0.85);
+      margin-top: 20px;
+    }
+
+    .foot-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-3);
+      font-size: 0.88rem;
+    }
+
+    .foot-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #fff;
+      direction: ltr;
+    }
+
+    /* Floating Action Pill */
+    .fab-tg {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(var(--rgb-2), 0.45);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--rgb-1), 0.25);
+      transition: all 0.28s ease;
+    }
+
+    .fab-tg svg { color: var(--accent-2); }
+    .fab-tg:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-2);
+      box-shadow: 0 18px 42px rgba(var(--rgb-1), 0.42);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1500;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(12, 16, 28, 0.96);
+      border: 1px solid rgba(var(--rgb-2), 0.55);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .hero-inner, .builder-grid { grid-template-columns: 1fr; }
+      .b-identity, .b-python { grid-column: span 12; }
+      .b-metric { grid-column: span 4; }
+      .tg-device { position: static; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-bar { border-radius: 20px; }
+      .burger { display: inline-flex; }
+      .nav-desk-cta { display: none; }
+      .nav-menu {
+        position: fixed;
+        top: 82px;
+        right: 4.5%;
+        left: 4.5%;
+        flex-direction: column;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(8, 10, 18, 0.96);
+        backdrop-filter: blur(22px);
+        border: 1px solid rgba(var(--rgb-2), 0.3);
+        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.8);
+        display: none;
+      }
+      .nav-menu.open { display: flex; }
+      .nav-menu a { width: 100%; text-align: center; padding: 10px; }
+      .srv-grid { grid-template-columns: 1fr; }
+      .b-metric { grid-column: span 12; }
+      .hero { padding: 124px 0 64px; }
+      .section { padding: 68px 0; }
+      .fab-tg span { display: none; }
+      .fab-tg { padding: 13px; }
+    }
+
+    @media (max-width: 520px) {
+      .id-grid-stats { grid-template-columns: 1fr; }
+      .b-identity, .b-python, .srv-item, .config-card { padding: 24px; }
+      .pipeline-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="midnight">
+
+  <!-- Scroll Beam -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Fast Luxury Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="pre-box">
+      <div class="pre-logo">AKIRA</div>
+      <div class="pre-bar"><div class="pre-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Multi-Layer Dynamic Code & Aurora Background -->
+  <canvas id="code-stage"></canvas>
+  <div class="aurora-layer">
+    <div class="aurora-orb one"></div>
+    <div class="aurora-orb two"></div>
+    <div class="aurora-orb three"></div>
+  </div>
+  <div class="grid-mesh"></div>
+  <div class="cursor-aura" id="cursorAura"></div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="header-wrap" id="headerWrap">
+    <div class="container">
+      <nav class="nav-bar">
+        <a href="#top" class="brand">
+          <div class="brand-emblem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <span class="brand-name">AKIRA</span>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#identity">الهوية</a></li>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#builder">ابني مشروعك</a></li>
+          <li><a href="#terminal">الكونسول</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="palette-bar" title="اختر الإضاءة">
+            <button class="p-dot active" data-t="midnight" aria-label="أزرق ليلي"></button>
+            <button class="p-dot" data-t="obsidian-gold" aria-label="أسود وذهبي ملكي"></button>
+            <button class="p-dot" data-t="cyber-emerald" aria-label="زمردي برمجي"></button>
+          </div>
+
+          <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-desk-cta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            @Eng_garbia
+          </a>
+
+          <button class="burger" id="burgerBtn" aria-label="القائمة">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="reveal in">
+        <div class="status-chip">
+          <span class="status-pulse"></span>
+          <span>متاح لتنفيذ المشاريع البرمجية والأنظمة الخاصة</span>
+        </div>
+
+        <div class="hero-wordmark">AKIRA</div>
+
+        <h1 class="hero-headline">
+          هندسة وتطوير <span>البوتات، المواقع، التطبيقات والـ APIs</span>
+        </h1>
+
+        <div class="hero-type-bar">
+          <span class="type-tag">DEV://</span>
+          <span id="typeSlot"></span>
+          <span class="caret"></span>
+        </div>
+
+        <p class="hero-desc">
+          تصميم وبناء أنظمة رقمية متكاملة بكود نظيف وأداء فائق — من بوتات تليجرام المتقدمة ومواقع الويب الحديثة إلى تطبيقات الأندرويد وربط وبرمجة الـ APIs. الاعتماد الأساسي على <strong>Python</strong> و <strong>HTML</strong> لتحويل أي فكرة إلى مشروع شغال بثبات واحترافية.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#builder" class="btn btn-primary">
+            ابني مشروعك الآن
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5-7 7 7 7"/></svg>
+          </a>
+          <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-glass">
+            تواصل مباشر تليجرام
+          </a>
+        </div>
+
+        <div class="hero-stack-row">
+          <span class="pill-tag py-fav">★ Python Core</span>
+          <span class="pill-tag">HTML5 &amp; Web</span>
+          <span class="pill-tag">Telegram Bots</span>
+          <span class="pill-tag">Android Apps</span>
+          <span class="pill-tag">API Architecture</span>
+        </div>
+      </div>
+
+      <!-- Spinning Light-Beam Interactive Code Stage -->
+      <div class="beam-frame reveal in" id="stageCard">
+        <div class="dev-stage">
+          <div class="stage-top">
+            <div class="win-lights"><i></i><i></i><i></i></div>
+            <div class="stage-tabs">
+              <button class="st-tab active" data-tab="arch">akira.py</button>
+              <button class="st-tab" data-tab="bots">telegram_bot.py</button>
+              <button class="st-tab" data-tab="apis">api_gateway.py</button>
+            </div>
+          </div>
+
+          <div class="stage-body" id="codeMount"></div>
+
+          <div class="pipeline-bar">
+            <div class="pipe-node lit" data-p="0">01. PYTHON</div>
+            <div class="pipe-node" data-p="1">02. TG BOTS</div>
+            <div class="pipe-node" data-p="2">03. WEB/APP</div>
+            <div class="pipe-node" data-p="3">04. REST API</div>
+          </div>
+
+          <div class="stage-foot">
+            <span class="ok">● <span id="livePulseTxt">Runtime Active • Zero Latency</span></span>
+            <span>@Eng_garbia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Running Tech Ribbon -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="tk-pill"><i></i> PYTHON 3.12</div>
+      <div class="tk-pill"><i></i> TELEGRAM BOT API</div>
+      <div class="tk-pill"><i></i> TELETHON ASYNC</div>
+      <div class="tk-pill"><i></i> HTML5 &amp; MODERN UI</div>
+      <div class="tk-pill"><i></i> REST API &amp; WEBHOOKS</div>
+      <div class="tk-pill"><i></i> ANDROID DEVELOPMENT</div>
+      <div class="tk-pill"><i></i> FASTAPI / FLASK</div>
+      <div class="tk-pill"><i></i> CUSTOM AUTOMATION</div>
+      <!-- seamless duplicate -->
+      <div class="tk-pill"><i></i> PYTHON 3.12</div>
+      <div class="tk-pill"><i></i> TELEGRAM BOT API</div>
+      <div class="tk-pill"><i></i> TELETHON ASYNC</div>
+      <div class="tk-pill"><i></i> HTML5 &amp; MODERN UI</div>
+      <div class="tk-pill"><i></i> REST API &amp; WEBHOOKS</div>
+      <div class="tk-pill"><i></i> ANDROID DEVELOPMENT</div>
+      <div class="tk-pill"><i></i> FASTAPI / FLASK</div>
+      <div class="tk-pill"><i></i> CUSTOM AUTOMATION</div>
+    </div>
+  </div>
+
+  <!-- ================= IDENTITY BENTO ================= -->
+  <section class="section" id="identity">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-eyebrow">DEVELOPER // IDENTITY</span>
+        <h2 class="sec-title">التعريف الشخصي والبيئة البرمجية</h2>
+        <p class="sec-sub">نظرة سريعة على التخصص، التقنيات الأساسية، والمعايير التي يُبنى بها كل مشروع.</p>
+      </div>
+
+      <div class="bento">
+        <div class="lux-card b-identity reveal">
+          <div class="id-head">
+            <div class="id-badge"><div class="id-badge-in">AK</div></div>
+            <div class="id-meta">
+              <h3>AKIRA — مطور أنظمة وبرمجيات</h3>
+              <span>https://t.me/Eng_garbia</span>
+            </div>
+          </div>
+
+          <p class="id-bio">
+            تخصص عملي في برمجة وتطوير <strong>بوتات تليجرام</strong> المتكاملة، بناء <strong>مواقع الويب</strong> الحديثة، تطوير <strong>تطبيقات الأندرويد</strong>، وإنشاء وتوصيل <strong>الـ APIs</strong> لربط أي موقع أو نظام بخدمات خارجية بسرعة وثبات عالي. التركيز دائماً على واجهة فخمة وكود عملي قابل للتطوير.
+          </p>
+
+          <div class="id-grid-stats">
+            <div class="id-stat">
+              <strong>Python + HTML</strong>
+              <small>اللغات الأساسية</small>
+            </div>
+            <div class="id-stat">
+              <strong>100% Custom</strong>
+              <small>بناء مخصص بالكامل</small>
+            </div>
+            <div class="id-stat">
+              <strong>Direct Dev</strong>
+              <small>تواصل مباشر @Eng_garbia</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="lux-card b-python reveal">
+          <div>
+            <span class="py-star">★ اللغة البرمجية المفضلة</span>
+            <h3 style="font-size:1.58rem; font-weight:700; margin:14px 0 10px;">Python Architecture</h3>
+            <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.8;">
+              بايثون هي المحرك الرئيسي في كل المشاريع الخلفية — بناء بوتات تليجرام عالية الاستجابة، سيرفرات APIs سريعة، سكريبتات أتمتة، وربط الأنظمة ببعضها بدقة واستقرار.
+            </p>
+          </div>
+          <div class="py-chips">
+            <span class="py-chip">Python 3</span>
+            <span class="py-chip">PyTelegramBotAPI</span>
+            <span class="py-chip">Telethon</span>
+            <span class="py-chip">FastAPI</span>
+            <span class="py-chip">Flask</span>
+            <span class="py-chip">Asyncio</span>
+            <span class="py-chip">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="lux-card b-metric reveal">
+          <div class="metric-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h4>أداء فائق واستقرار</h4>
+          <p>معمارية نظيفة مصممة لتحمّل الضغط والعمل المستمر بدون بطء أو توقف مفاجئ.</p>
+        </div>
+
+        <div class="lux-card b-metric reveal">
+          <div class="metric-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <h4>تكامل وربط APIs مفتوح</h4>
+          <p>توصيل موقعك أو بوتك بأي API خارجي أو بناء Endpoint خاص بيك بمرونة كاملة.</p>
+        </div>
+
+        <div class="lux-card b-metric reveal">
+          <div class="metric-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h4>مرونة كاملة حسب فكرتك</h4>
+          <p>بدون باقات جامدة أو أسعار ثابتة — كل مشروع يتم الاتفاق عليه بدقة حسب تفاصيله.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-eyebrow">SOLUTIONS // AVAILABLE</span>
+        <h2 class="sec-title">الخدمات البرمجية المتوفرة</h2>
+        <p class="sec-sub">اختر المجال المطلوب لبدء تجهيز رسالة مشروعك وإرسالها مباشرة للمطور.</p>
+      </div>
+
+      <div class="srv-grid">
+        <!-- 01 Telegram Bots -->
+        <div class="lux-card srv-item reveal">
+          <div>
+            <div class="srv-head">
+              <div class="srv-icon-box">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14M21 5 9 14m0 0v5l3.25-3.25"/></svg>
+              </div>
+              <div class="srv-right-meta">
+                <span class="srv-num">01</span>
+                <span class="srv-avail">● متوفر للطلب</span>
+              </div>
+            </div>
+            <h3>برمجة وتطوير بوتات تليجرام</h3>
+            <p>تطوير بوتات تليجرام احترافية وسريعة بلغة Python تلبي مختلف الأفكار التجارية والخدمية والإدارية.</p>
+            <ul class="srv-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> بوتات متاجر، بيع خدمات أوتوماتيكي، واشتراكات</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> لوحات تحكم أدمن متكاملة وإحصائيات فورية</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> حماية وإدارة القنوات والمجموعات بذكاء</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ربط البوت بـ WebApp ومواقع و APIs خارجية</li>
+            </ul>
+          </div>
+          <div class="srv-bottom">
+            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
+            <button type="button" class="srv-trigger" data-pick="بوت تليجرام">اطلب هذه الخدمة ←</button>
+          </div>
+        </div>
+
+        <!-- 02 Websites -->
+        <div class="lux-card srv-item reveal">
+          <div>
+            <div class="srv-head">
+              <div class="srv-icon-box">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+              </div>
+              <div class="srv-right-meta">
+                <span class="srv-num">02</span>
+                <span class="srv-avail">● متوفر للطلب</span>
+              </div>
+            </div>
+            <h3>تصميم وبرمجة مواقع الويب</h3>
+            <p>واجهات ويب فخمة، سريعة، ومتجاوبة مع كل الشاشات باستخدام HTML وتقنيات الويب الحديثة مع باك إند Python.</p>
+            <ul class="srv-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> مواقع تعريفية فخمة (Portfolios) وصفحات براندات</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> صفحات هبوط (Landing Pages) بتصميم عصري جذاب</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> لوحات تحكم ويب مربوطة بالبوتات أو قواعد البيانات</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تجربة استخدام سلسة على الموبايل والكمبيوتر</li>
+            </ul>
+          </div>
+          <div class="srv-bottom">
+            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
+            <button type="button" class="srv-trigger" data-pick="موقع ويب">اطلب هذه الخدمة ←</button>
+          </div>
+        </div>
+
+        <!-- 03 Android Apps -->
+        <div class="lux-card srv-item reveal">
+          <div>
+            <div class="srv-head">
+              <div class="srv-icon-box">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="srv-right-meta">
+                <span class="srv-num">03</span>
+                <span class="srv-avail">● متوفر للطلب</span>
+              </div>
+            </div>
+            <h3>تطوير تطبيقات الأندرويد</h3>
+            <p>تطبيقات أندرويد خفيفة وسريعة بواجهات حديثة وتجربة مستخدم سلسة، مرتبطة بخدماتك أونلاين.</p>
+            <ul class="srv-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تطبيقات خدمات وأدوات بواجهات احترافية أنيقة</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تحويل مواقع الويب أو البوتات لتطبيق أندرويد متكامل</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> دعم الوضع الليلي والنهاري وتخصيص الألوان</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ربط التطبيق بسيرفر ولوحة إدارة للمحتوى</li>
+            </ul>
+          </div>
+          <div class="srv-bottom">
+            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
+            <button type="button" class="srv-trigger" data-pick="تطبيق أندرويد">اطلب هذه الخدمة ←</button>
+          </div>
+        </div>
+
+        <!-- 04 APIs -->
+        <div class="lux-card srv-item reveal">
+          <div>
+            <div class="srv-head">
+              <div class="srv-icon-box">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </div>
+              <div class="srv-right-meta">
+                <span class="srv-num">04</span>
+                <span class="srv-avail">● متوفر للطلب</span>
+              </div>
+            </div>
+            <h3>برمجة وتوصيل الـ APIs</h3>
+            <p>ربط موقعك أو تطبيقك أو بوتك بأي API خارجي، أو بناء REST API خاص بيك من الصفر لأتمتة عملياتك.</p>
+            <ul class="srv-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> توصيل المواقع والمتاجر بـ APIs خارجية وبوابات خدمات</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> بناء REST APIs سريعة وآمنة باستخدام Python</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> إعداد Webhooks وأتمتة الطلبات والبيانات لحظياً</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تكامل سلس مع أي مشروع قائم لديك</li>
+            </ul>
+          </div>
+          <div class="srv-bottom">
+            <span class="srv-pricing">التكلفة حسب تفاصيل المشروع</span>
+            <button type="button" class="srv-trigger" data-pick="برمجة أو ربط API">اطلب هذه الخدمة ←</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE PROJECT BUILDER ================= -->
+  <section class="section" id="builder">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-eyebrow">LAUNCH // YOUR IDEA</span>
+        <h2 class="sec-title">حابب تبني حاجة؟ جهّز رسالتك للمطور</h2>
+        <p class="sec-sub">حدّد المطلوب في ثواني وشوف رسالتك جاهزة في معاينة تليجرام — وبضغطة زر تتبعت مباشرة لـ @Eng_garbia.</p>
+      </div>
+
+      <div class="builder-grid">
+        <div class="lux-card config-card reveal">
+          <div class="cfg-group">
+            <div class="cfg-title"><span class="cfg-step">1</span> نوع المشروع المطلوب</div>
+            <div class="chip-group" id="typeChips">
+              <button type="button" class="opt-chip selected" data-val="بوت تليجرام">بوت تليجرام</button>
+              <button type="button" class="opt-chip" data-val="موقع ويب">موقع ويب</button>
+              <button type="button" class="opt-chip" data-val="تطبيق أندرويد">تطبيق أندرويد</button>
+              <button type="button" class="opt-chip" data-val="برمجة أو ربط API">برمجة أو ربط API</button>
+              <button type="button" class="opt-chip" data-val="نظام برمجي مخصص">نظام مخصص</button>
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-title"><span class="cfg-step">2</span> مميزات وإضافات (اختياري)</div>
+            <div class="chip-group" id="featChips">
+              <button type="button" class="opt-chip" data-feat="لوحة تحكم أدمن">لوحة تحكم أدمن</button>
+              <button type="button" class="opt-chip" data-feat="ربط API خارجي">ربط API خارجي</button>
+              <button type="button" class="opt-chip" data-feat="واجهة فخمة ومتجاوبة">واجهة فخمة</button>
+              <button type="button" class="opt-chip" data-feat="قاعدة بيانات">قاعدة بيانات</button>
+              <button type="button" class="opt-chip" data-feat="أتمتة وسرعة عالية">أتمتة كاملة</button>
+              <button type="button" class="opt-chip" data-feat="رفع وتشغيل على سيرفر">رفع وتشغيل</button>
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-title"><span class="cfg-step">3</span> تفاصيل فكرتك</div>
+            <input type="text" class="inp" id="senderName" placeholder="اسمك أو لقبك (اختياري)" />
+            <textarea class="inp" id="ideaText" placeholder="اشرح فكرتك أو اللي حابب تعمله باختصار..."></textarea>
+          </div>
+        </div>
+
+        <!-- Realistic Telegram Chat Preview -->
+        <div class="tg-device reveal">
+          <div class="tg-header">
+            <div class="tg-user">
+              <div class="tg-ava">AK</div>
+              <div>
+                <div class="tg-name-row">
+                  <span>AKIRA</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2l2.4 2.4 3.4-.3.9 3.3 3 1.7-1.1 3.2 1.1 3.2-3 1.7-.9 3.3-3.4-.3L12 22l-2.4-2.4-3.4.3-.9-3.3-3-1.7 1.1-3.2-1.1-3.2 3-1.7.9-3.3 3.4.3L12 2zm-1.1 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+                </div>
+                <span class="tg-sub">@Eng_garbia • متصل الآن</span>
+              </div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+          </div>
+
+          <div class="tg-chat-area">
+            <span class="tg-date-pill">معاينة رسالتك المباشرة</span>
+            <div class="tg-msg-out">
+              <div id="liveTgText"></div>
+              <div class="tg-msg-meta">
+                <span id="msgClock">NOW</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="tg-footer-bar">
+            <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="btn btn-primary" id="launchTgLink">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+              إرسال الرسالة على تليجرام الآن
+            </a>
+            <button type="button" class="btn btn-glass" id="copyMsgBtn">نسخ نص الرسالة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE CONSOLE ================= -->
+  <section class="section" id="terminal">
+    <div class="container">
+      <div class="sec-header reveal">
+        <span class="sec-eyebrow">CLI // SANDBOX</span>
+        <h2 class="sec-title">كونسول المطور التفاعلي</h2>
+        <p class="sec-sub">استعرض بيانات المطور والخدمات بأسلوب الأوامر البرمجية.</p>
+      </div>
+
+      <div class="lux-card cli-box reveal">
+        <div class="cli-top">
+          <div class="win-lights"><i></i><i></i><i></i></div>
+          <span>akira@cloud:~/dev-shell</span>
+          <span>zsh • Python 3.12</span>
+        </div>
+
+        <div class="cli-quick">
+          <button class="cli-btn" data-c="whoami">whoami</button>
+          <button class="cli-btn" data-c="services">services</button>
+          <button class="cli-btn" data-c="stack">stack</button>
+          <button class="cli-btn" data-c="contact">contact</button>
+          <button class="cli-btn" data-c="clear">clear</button>
+        </div>
+
+        <div class="cli-out" id="cliOut">
+          <div class="cli-line"><span class="cli-prompt">akira@cloud:~$</span> init --studio</div>
+          <div class="cli-line" style="color:#34d399;">✔ AKIRA Systems Console Ready.</div>
+          <div class="cli-line" style="color:#94a3b8;">Click any command above or type 'help'.</div>
+        </div>
+
+        <form class="cli-form" id="cliForm">
+          <span class="cli-prompt">akira@cloud:~$</span>
+          <input type="text" class="cli-input" id="cliInput" placeholder="Type command (help, whoami, services, contact)..." autocomplete="off" />
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container foot-inner">
+      <div class="foot-logo">AKIRA</div>
+      <div>Python &amp; HTML Developer • Bots • Web • Android • APIs</div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" style="color:var(--accent-2); font-family:var(--font-mono); font-weight:600;">@Eng_garbia</a>
+        <button type="button" id="copyHandleBtn" style="background:rgba(255,255,255,0.04); border:1px solid var(--border); color:#cbd5e1; padding:5px 12px; border-radius:999px; cursor:pointer; font-family:var(--font-ar); font-size:0.78rem;">نسخ اليوزر</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Telegram Action -->
+  <a href="https://t.me/Eng_garbia" target="_blank" rel="noopener" class="fab-tg" aria-label="تواصل على تليجرام">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+    <span>@Eng_garbia</span>
+  </a>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">تم النسخ بنجاح!</div>
+
+  <script>
+    // 1. Smooth Preloader Exit
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('done');
+      }, 650);
+    });
+
+    // 2. Scroll Progress & Header State
+    const scrollProgress = document.getElementById('scrollProgress');
+    const headerWrap = document.getElementById('headerWrap');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      scrollProgress.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      headerWrap.classList.toggle('scrolled', window.scrollY > 24);
+    });
+
+    // 3. Cursor Aura & Card Spotlights
+    const aura = document.getElementById('cursorAura');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        aura.style.opacity = '1';
+        aura.style.left = e.clientX + 'px';
+        aura.style.top = e.clientY + 'px';
+      });
+    }
+
+    document.querySelectorAll('.lux-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--y', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // 4. Clean Architectural Code-Stream & Star-Node Canvas Background
+    const canvas = document.getElementById('code-stage');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    const ptr = { x: -999, y: -999 };
+
+    const codeFragments = [
+      'async def deploy():',
+      'from fastapi import FastAPI',
+      'import telethon',
+      'GET /api/v2/status 200',
+      'class AkiraCore:',
+      'await bot.run_until_disconnected()',
+      '<!DOCTYPE html>',
+      'return {"dev": "@Eng_garbia"}',
+      'python3 engine.py --fast',
+      'android.build(mode="release")',
+      'webhook.listen(port=443)',
+      'pip install pyTelegramBotAPI'
+    ];
+
+    let streams = [];
+    let particles = [];
+
+    function themeRGB() {
+      const s = getComputedStyle(document.body);
+      return {
+        a: s.getPropertyValue('--rgb-1').trim() || '99, 102, 241',
+        b: s.getPropertyValue('--rgb-2').trim() || '56, 189, 248'
+      };
+    }
+
+    function setupStage() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+
+      const sCount = Math.min(18, Math.max(10, Math.floor(W / 85)));
+      streams = Array.from({ length: sCount }, (_, idx) => ({
+        text: codeFragments[idx % codeFragments.length],
+        x: Math.random() * W,
+        y: (H / sCount) * idx + Math.random() * 40,
+        vx: (0.22 + Math.random() * 0.42) * (idx % 2 === 0 ? 1 : -1),
+        size: 11 + Math.random() * 2.5,
+        alpha: 0.055 + Math.random() * 0.085,
+        alt: idx % 2 === 0
+      }));
+
+      const pCount = Math.min(36, Math.max(16, Math.floor(W / 40)));
+      particles = Array.from({ length: pCount }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        r: 1.1 + Math.random() * 1.4
+      }));
+    }
+
+    function renderStage() {
+      ctx.clearRect(0, 0, W, H);
+      const { a, b } = themeRGB();
+
+      // Smooth drifting programming lines in depth
+      for (const st of streams) {
+        ctx.font = `500 ${st.size}px JetBrains Mono, monospace`;
+        ctx.fillStyle = `rgba(${st.alt ? b : a}, ${st.alpha})`;
+        ctx.fillText(st.text, st.x, st.y);
+        st.x += st.vx;
+
+        if (st.vx > 0 && st.x > W + 30) {
+          st.x = -260;
+          st.text = codeFragments[Math.floor(Math.random() * codeFragments.length)];
+        } else if (st.vx < 0 && st.x < -280) {
+          st.x = W + 30;
+          st.text = codeFragments[Math.floor(Math.random() * codeFragments.length)];
+        }
+      }
+
+      // Subtle luxury neural particles
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${b}, 0.28)`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${a}, ${(1 - d / 135) * 0.1})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+
+        const md = Math.hypot(p.x - ptr.x, p.y - ptr.y);
+        if (md < 160) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(ptr.x, ptr.y);
+          ctx.strokeStyle = `rgba(${b}, ${(1 - md / 160) * 0.22})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(renderStage);
+    }
+
+    setupStage();
+    renderStage();
+    window.addEventListener('resize', setupStage);
+    window.addEventListener('mousemove', e => { ptr.x = e.clientX; ptr.y = e.clientY; });
+
+    // 5. Theme Switcher & Mobile Menu
+    document.querySelectorAll('.p-dot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.p-dot').forEach(d => d.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.setAttribute('data-theme', btn.dataset.t);
+      });
+    });
+
+    const burgerBtn = document.getElementById('burgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    burgerBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+    // 6. Dynamic Role Typer
+    const lines = [
+      'برمجة وتطوير بوتات تليجرام بلغة Python',
+      'تصميم وبناء مواقع ويب فخمة بـ HTML & Python',
+      'تطوير تطبيقات أندرويد حديثة وسريعة',
+      'برمجة وتوصيل الـ APIs لأي موقع أو نظام'
+    ];
+    const typeSlot = document.getElementById('typeSlot');
+    let li = 0, ci = 0, erasing = false;
+
+    function runTyper() {
+      const str = lines[li];
+      if (!erasing) {
+        typeSlot.textContent = str.slice(0, ++ci);
+        if (ci === str.length) {
+          erasing = true;
+          return setTimeout(runTyper, 1900);
+        }
+      } else {
+        typeSlot.textContent = str.slice(0, --ci);
+        if (ci === 0) {
+          erasing = false;
+          li = (li + 1) % lines.length;
+        }
+      }
+      setTimeout(runTyper, erasing ? 32 : 58);
+    }
+    runTyper();
+
+    // 7. Interactive Hero Code Stage + Animated Pipeline
+    const codeTabs = {
+      arch: [
+        `<span class="c-cm"># AKIRA — Software Architecture Profile</span>`,
+        `<span class="c-kw">class</span> <span class="c-cl">AkiraStudio</span>:`,
+        `    name <span class="c-op">=</span> <span class="c-st">"AKIRA"</span>`,
+        `    contact <span class="c-op">=</span> <span class="c-st">"@Eng_garbia"</span>`,
+        `    favorite <span class="c-op">=</span> <span class="c-st">"Python"</span>`,
+        `    stack <span class="c-op">=</span> [<span class="c-st">"Python"</span>, <span class="c-st">"HTML"</span>, <span class="c-st">"APIs"</span>, <span class="c-st">"Android"</span>]`,
+        ``,
+        `    <span class="c-kw">async def</span> <span class="c-fn">ship</span>(self, project):`,
+        `        <span class="c-kw">return</span> {`,
+        `            <span class="c-st">"craft"</span>: <span class="c-st">"Luxury Grade"</span>,`,
+        `            <span class="c-st">"pricing"</span>: <span class="c-st">"Flexible_By_Scope"</span>,`,
+        `            <span class="c-st">"ready"</span>: <span class="c-kw">True</span>`,
+        `        }`
+      ],
+      bots: [
+        `<span class="c-cm"># Async Telegram Bot Engine</span>`,
+        `<span class="c-kw">from</span> akira_bots <span class="c-kw">import</span> Engine`,
+        ``,
+        `bot <span class="c-op">=</span> <span class="c-cl">Engine</span>(owner<span class="c-op">=</span><span class="c-st">"@Eng_garbia"</span>)`,
+        ``,
+        `<span class="c-op">@</span>bot.<span class="c-fn">handler</span>(<span class="c-st">"/start"</span>)`,
+        `<span class="c-kw">async def</span> <span class="c-fn">init_session</span>(ctx):`,
+        `    <span class="c-kw">await</span> ctx.<span class="c-fn">reply</span>(`,
+        `        <span class="c-st">"⚡ Powered by AKIRA | Python Core"</span>,`,
+        `        secure<span class="c-op">=</span><span class="c-kw">True</span>`,
+        `    )`,
+        ``,
+        `bot.<span class="c-fn">launch</span>(uptime<span class="c-op">=</span><span class="c-st">"24/7"</span>)`
+      ],
+      apis: [
+        `<span class="c-cm"># High-Speed API Integration Bridge</span>`,
+        `<span class="c-kw">from</span> fastapi <span class="c-kw">import</span> FastAPI`,
+        ``,
+        `app <span class="c-op">=</span> <span class="c-cl">FastAPI</span>(title<span class="c-op">=</span><span class="c-st">"AKIRA Gateway"</span>)`,
+        ``,
+        `<span class="c-op">@</span>app.<span class="c-fn">post</span>(<span class="c-st">"/v2/connect"</span>)`,
+        `<span class="c-kw">async def</span> <span class="c-fn">connect_system</span>(target: <span class="c-cl">str</span>):`,
+        `    <span class="c-kw">return</span> {`,
+        `        <span class="c-st">"status"</span>: <span class="c-st">"CONNECTED"</span>,`,
+        `        <span class="c-st">"target"</span>: target,`,
+        `        <span class="c-st">"dev"</span>: <span class="c-st">"https://t.me/Eng_garbia"</span>`,
+        `    }`
+      ]
+    };
+
+    const codeMount = document.getElementById('codeMount');
+    function mountCode(key) {
+      codeMount.innerHTML = codeTabs[key]
+        .map((line, i) => `<div class="code-r"><span class="code-n">${i + 1}</span><span>${line || '&nbsp;'}</span></div>`)
+        .join('');
+    }
+    mountCode('arch');
+
+    document.querySelectorAll('.st-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.st-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        mountCode(tab.dataset.tab);
+      });
+    });
+
+    const pipeNodes = document.querySelectorAll('.pipe-node');
+    const pulseMsgs = [
+      'Python 3.12 Core • Optimal',
+      'Telegram Bots • 24/7 Active',
+      'Web & Android UI • Responsive',
+      'REST API Gateway • 200 OK'
+    ];
+    let pStep = 0;
+    const livePulseTxt = document.getElementById('livePulseTxt');
+    setInterval(() => {
+      pStep = (pStep + 1) % pipeNodes.length;
+      pipeNodes.forEach((n, idx) => n.classList.toggle('lit', idx === pStep));
+      livePulseTxt.textContent = pulseMsgs[pStep];
+    }, 2400);
+
+    // 8. Interactive Project Builder -> Realistic Telegram Message
+    let curType = 'بوت تليجرام';
+    const curFeats = new Set();
+
+    const typeChips = document.querySelectorAll('#typeChips .opt-chip');
+    const featChips = document.querySelectorAll('#featChips .opt-chip');
+    const senderName = document.getElementById('senderName');
+    const ideaText = document.getElementById('ideaText');
+    const liveTgText = document.getElementById('liveTgText');
+    const launchTgLink = document.getElementById('launchTgLink');
+    const msgClock = document.getElementById('msgClock');
+
+    function updateClock() {
+      const now = new Date();
+      msgClock.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    function syncMessage() {
+      const name = senderName.value.trim();
+      const idea = ideaText.value.trim();
+      const feats = Array.from(curFeats);
+
+      const parts = [];
+      parts.push(name ? `أهلاً مطور AKIRA، معاك ${name} 👋` : `أهلاً مطور AKIRA 👋`);
+      parts.push(`حابب أبني مشروع جديد: ${curType}`);
+      if (feats.length) {
+        parts.push(`المميزات المطلوبة: ${feats.join(' • ')}`);
+      }
+      if (idea) {
+        parts.push(`تفاصيل الفكرة:\n${idea}`);
+      } else {
+        parts.push(`ممكن نتفق على التفاصيل والتكلفة؟`);
+      }
+
+      const full = parts.join('\n\n');
+      liveTgText.textContent = full;
+      launchTgLink.href = `https://t.me/Eng_garbia?text=${encodeURIComponent(full)}`;
+      return full;
+    }
+
+    typeChips.forEach(c => {
+      c.addEventListener('click', () => {
+        typeChips.forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+        curType = c.dataset.val;
+        syncMessage();
+      });
+    });
+
+    featChips.forEach(c => {
+      c.addEventListener('click', () => {
+        const f = c.dataset.feat;
+        if (curFeats.has(f)) {
+          curFeats.delete(f);
+          c.classList.remove('selected');
+        } else {
+          curFeats.add(f);
+          c.classList.add('selected');
+        }
+        syncMessage();
+      });
+    });
+
+    senderName.addEventListener('input', syncMessage);
+    ideaText.addEventListener('input', syncMessage);
+
+    document.querySelectorAll('[data-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.pick;
+        typeChips.forEach(x => x.classList.toggle('selected', x.dataset.val === val));
+        curType = val;
+        syncMessage();
+        document.getElementById('builder').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    syncMessage();
+
+    // 9. Copy & Toast
+    const toastEl = document.getElementById('toast');
+    let tmr;
+    function notify(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(tmr);
+      tmr = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    }
+
+    async function copyStr(str, label) {
+      try {
+        await navigator.clipboard.writeText(str);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      notify(label);
+    }
+
+    document.getElementById('copyMsgBtn').addEventListener('click', () => copyStr(syncMessage(), 'تم نسخ نص الرسالة!'));
+    document.getElementById('copyHandleBtn').addEventListener('click', () => copyStr('@Eng_garbia', 'تم نسخ اليوزر @Eng_garbia!'));
+
+    // 10. Interactive CLI
+    const cliOut = document.getElementById('cliOut');
+    const cliForm = document.getElementById('cliForm');
+    const cliInput = document.getElementById('cliInput');
+
+    const cliCmds = {
+      help: `Commands:\n  • whoami   -> التعريف الشخصي\n  • services -> الخدمات المتوفرة\n  • stack    -> اللغات والتقنيات\n  • contact  -> رابط التواصل تليجرام\n  • clear    -> مسح الشاشة`,
+      whoami: `Brand     : AKIRA\nRole      : Telegram Bots, Web, Android & API Developer\nFavorite  : Python ★\nTelegram  : @Eng_garbia\nStatus    : Online & Ready`,
+      services: `[✔] برمجة وتطوير بوتات تليجرام احترافية\n[✔] تصميم وبرمجة مواقع الويب (HTML & Python)\n[✔] تطوير تطبيقات الأندرويد\n[✔] برمجة وتوصيل الـ APIs لأي موقع أو نظام\n[i] التكلفة مرنة حسب تفاصيل مشروعك.`,
+      stack: `★ Python (Primary & Favorite)\n• HTML5, CSS3, Modern JavaScript\n• Telegram Bot API, Telethon, FastAPI, Flask\n• Android Apps & REST API Integration`,
+      contact: `Telegram Direct: https://t.me/Eng_garbia\nUsername: @Eng_garbia`
+    };
+
+    function execCLI(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') {
+        cliOut.innerHTML = `<div class="cli-line" style="color:#34d399;">✔ Console cleared. Type 'help' for commands.</div>`;
+        return;
+      }
+
+      const q = document.createElement('div');
+      q.className = 'cli-line';
+      q.innerHTML = `<span class="cli-prompt">akira@cloud:~$</span> ${raw.replace(/</g, '&lt;')}`;
+      cliOut.appendChild(q);
+
+      const a = document.createElement('div');
+      a.className = 'cli-line';
+      if (cliCmds[cmd]) {
+        a.style.color = '#e2e8f0';
+        a.textContent = cliCmds[cmd];
+      } else {
+        a.style.color = '#fb7185';
+        a.textContent = `Command not found: '${cmd}'. Type 'help'.`;
+      }
+      cliOut.appendChild(a);
+      cliOut.scrollTop = cliOut.scrollHeight;
+    }
+
+    cliForm.addEventListener('submit', e => {
+      e.preventDefault();
+      execCLI(cliInput.value);
+      cliInput.value = '';
+    });
+
+    document.querySelectorAll('.cli-btn').forEach(b => {
+      b.addEventListener('click', () => execCLI(b.dataset.c));
+    });
+
+    // 11. Scroll Reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
